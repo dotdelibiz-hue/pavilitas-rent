@@ -4,7 +4,7 @@
  * 在庫表（自社備品在庫表）の確定後に差し替える想定。
  */
 window.CATEGORIES = [
-  { id: "tent",    name: "テント・タープ",       en: "TENT",      icon: "tent",      desc: "ワンタッチテントから大型集会テントまで" },
+  { id: "tent",    name: "テント・タープ",       en: "TENT",      icon: "tent",      desc: "ゴリラワンタッチテントから大型集会テントまで" },
   { id: "table",   name: "テーブル・チェア",     en: "FURNITURE", icon: "chair",     desc: "会議机・丸椅子・長椅子・クロス" },
   { id: "power",   name: "発電機・電源・照明",   en: "POWER",     icon: "power",     desc: "インバーター発電機・コードリール・投光器" },
   { id: "season",  name: "冷暖房・季節用品",     en: "SEASONAL",  icon: "season",    desc: "こたつ・ヒーター・ミストファン" },
@@ -17,16 +17,16 @@ window.CATEGORIES = [
 
 window.PRODUCTS = [
   // テント
-  { id: "T-001", cat: "tent", name: "ワンタッチテント 3.0m×6.0m", price: 16500, extra: 3300, stock: 8, icon: "tent", popular: true, setup: true,
+  { id: "T-001", cat: "tent", name: "ゴリラワンタッチテント 3.0m×6.0m", price: 16500, extra: 3300, stock: 8, icon: "tent", popular: true, setup: true,
     spec: { "サイズ": "W6.0×D3.0×H2.6m", "重量": "約45kg", "材質": "スチールフレーム／ターポリン天幕" },
     desc: "物販ブースや受付、休憩所に。大人2名で約10分で設営できます。横幕・ウエイトは別途。" },
-  { id: "T-002", cat: "tent", name: "ワンタッチテント 2.0m×2.0m", price: 6600, extra: 1320, stock: 7, icon: "tent", setup: false,
+  { id: "T-002", cat: "tent", name: "ゴリラワンタッチテント 2.0m×2.0m", price: 6600, extra: 1320, stock: 24, icon: "tent", setup: false,
     spec: { "サイズ": "W2.0×D2.0×H2.5m", "重量": "約18kg" }, desc: "マルシェ・フリマの1区画にちょうど良いサイズ。" },
-  { id: "T-003", cat: "tent", name: "ワンタッチテント 3.0m×3.0m", price: 9900, extra: 1980, stock: 6, icon: "tent", popular: true, setup: false,
+  { id: "T-003", cat: "tent", name: "ゴリラワンタッチテント 3.0m×3.0m", price: 9900, extra: 1980, stock: 6, icon: "tent", popular: true, setup: false,
     spec: { "サイズ": "W3.0×D3.0×H2.6m", "重量": "約28kg" }, desc: "キッチンカー横の客席や救護所など汎用性の高い定番サイズ。" },
   { id: "T-004", cat: "tent", name: "テント用 横幕（3m用）", price: 1650, extra: 330, stock: 20, icon: "tent", setup: false,
     spec: { "サイズ": "3.0m幅", "色": "白" }, desc: "風よけ・目隠しに。マジックテープで取り付け。" },
-  { id: "T-005", cat: "tent", name: "テント用 ウエイト 20kg", price: 880, extra: 176, stock: 48, icon: "weight", setup: false,
+  { id: "T-005", cat: "tent", name: "テント用 ウエイト 20kg", price: 880, extra: 176, stock: 120, icon: "weight", setup: false,
     spec: { "重量": "20kg", "形状": "脚かぶせ型" }, desc: "屋外ではテント1張につき4個以上を推奨します。" },
 
   // テーブル・チェア
@@ -126,9 +126,15 @@ window.PRODUCTS = [
     spec: { "容量": "約50L" }, desc: "小物の仕分け・保管に。" }
 ];
 
-/* 目的別おすすめパック */
+/* 主催者向けパック（規模の目安つき） */
 window.PACKS = [
-  { id: "pack-marche", name: "マルシェ出店パック", items: [["T-003",1],["T-005",4],["F-001",2],["F-003",2]], note: "3m×3mテント1張＋机2台＋椅子2脚" },
-  { id: "pack-matsuri", name: "町内会夏祭りパック", items: [["T-001",2],["T-005",8],["F-001",6],["F-003",30],["P-001",1],["P-007",2],["E-001",1],["E-002",1]], note: "テント2張・客席30席・縁日2種" },
-  { id: "pack-winter", name: "冬のこたつ席パック", items: [["S-001",10],["T-001",2],["T-004",4],["T-005",8],["P-001",2],["P-004",2]], note: "こたつ10卓＋囲いテント＋電源" }
+  { id: "pack-matsuri", name: "夏祭り主催パック（来場2,000〜3,000人）",
+    items: [["T-001",6],["T-003",6],["T-004",12],["T-005",48],["F-001",40],["F-003",200],["F-005",8],["P-001",6],["P-004",8],["P-007",20],["P-006",6],["V-004",40],["V-001",1],["V-005",10],["V-006",4],["A-001",1],["A-002",2],["S-004",4],["E-001",1],["E-002",1],["E-003",1],["E-004",2],["E-005",2],["K-004",3]],
+    note: "本部・救護・休憩・物販テント12張、客席200席、入場ゲート、ステージ音響、縁日5種、提灯40灯、熱中症対策まで" },
+  { id: "pack-marche", name: "マルシェ主催パック（出店20ブース）",
+    items: [["T-001",1],["T-002",20],["T-005",84],["F-001",42],["F-003",60],["V-003",10],["V-002",4],["P-001",2],["P-004",4]],
+    note: "出店者20ブース分（2m×2mテント・長机2台・椅子3脚）を主催者がまとめて手配。本部テント・案内看板・のぼり付き" },
+  { id: "pack-winter", name: "こたつフェス主催パック（こたつ40卓）",
+    items: [["S-001",40],["T-001",6],["T-004",12],["T-005",24],["S-003",2],["P-001",6],["P-004",8],["V-004",30],["F-001",6]],
+    note: "こたつ40卓（160席）＋囲いテント6張＋ジェットヒーター・発電機・提灯" }
 ];

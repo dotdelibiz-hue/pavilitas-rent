@@ -56,7 +56,7 @@
       '<header class="hd"><div class="wrap in">' +
       '<a class="brand" href="index.html"><img class="slogo" src="' + esc(S.logo) + '" alt="' + esc(S.siteName) + '"><small class="by">by Pavilitas</small></a>' +
       '<form class="hsearch" action="products.html" role="search"><input name="q" placeholder="商品名で探す（例：テント、発電機）" aria-label="商品検索"><button aria-label="検索">' + icon('search') + '</button></form>' +
-      '<nav class="gnav" id="gnav"><a href="products.html">商品一覧</a><a href="index.html#packs">おすすめパック</a><a href="guide.html">ご利用ガイド</a><a href="areas.html">地域から探す</a><a href="company.html">会社案内</a></nav>' +
+      '<nav class="gnav" id="gnav"><a href="products.html">商品一覧</a><a href="index.html#packs">主催者向けパック</a><a href="guide.html">ご利用ガイド</a><a href="areas.html">地域から探す</a><a href="company.html">会社案内</a></nav>' +
       '<a class="qbtn" href="quote.html">' + icon('doc') + '<span class="lbl">見積リスト</span><span class="cnt qcount">0</span></a>' +
       '<button class="menu-btn" aria-label="メニュー" onclick="document.getElementById(\'gnav\').classList.toggle(\'open\')">☰</button>' +
       '</div></header>';
@@ -80,7 +80,7 @@
     return '<article class="pc"><a class="ph" href="product.html?id=' + p.id + '">' + icon(p.icon) + (p.popular ? '<span class="badge">人気</span>' : '') + '</a>' +
       '<div class="bd"><span class="code">' + p.id + '｜' + esc(catName(p.cat)) + '</span><h3><a href="product.html?id=' + p.id + '">' + esc(p.name) + '</a></h3>' +
       '<span class="stock' + (low ? ' low' : '') + '">在庫 ' + p.stock + (low ? '（残りわずか）' : '') + '</span>' +
-      '<div class="price">' + yen(p.price) + '<small>税別／3日まで</small></div>' +
+      '<div class="price">' + yen(p.price) + '<small>税別・人件費別／3日まで</small></div>' +
       '<div class="act"><a class="more" href="product.html?id=' + p.id + '">詳細</a><button class="add" data-add="' + p.id + '">見積に追加</button></div></div></article>';
   }
   function packTotal(pk) { return pk.items.reduce(function (a, it) { return a + byId(it[0]).price * it[1]; }, 0); }
@@ -96,7 +96,7 @@
       $('#packs-list').innerHTML = window.PACKS.map(function (pk) {
         return '<div class="pack"><h3>' + esc(pk.name) + '</h3><p class="note">' + esc(pk.note) + '</p><ul>' +
           pk.items.map(function (it) { return '<li><span>' + esc(byId(it[0]).name) + '</span><span>×' + it[1] + '</span></li>'; }).join('') +
-          '</ul><div class="tot">' + yen(packTotal(pk)) + ' <small>税別／3日まで・配送別</small></div>' +
+          '</ul><div class="tot">' + yen(packTotal(pk)) + ' <small>税別／3日まで・配送料別・人件費別</small></div>' +
           '<button class="btn btn-navy" data-pack="' + pk.id + '">このパックで見積</button></div>';
       }).join('');
       document.addEventListener('click', function (e) {
@@ -142,7 +142,7 @@
         '<div><span class="code">商品コード ' + p.id + '</span><h1>' + esc(p.name) + '</h1>' +
         '<div class="tagset"><span class="tag">' + esc(catName(p.cat)) + '</span>' + (p.popular ? '<span class="tag gold">人気</span>' : '') + (p.setup ? '<span class="tag gold">設営スタッフ対応可</span>' : '') + '</div>' +
         '<p class="desc">' + esc(p.desc) + '</p>' +
-        '<div class="pricebox"><div class="main">' + yen(p.price) + ' <small>税別（税込 ' + yen(p.price * (1 + TAX)) + '）／1点・3日間まで</small></div>' +
+        '<div class="pricebox"><div class="main">' + yen(p.price) + ' <small>税別（税込 ' + yen(p.price * (1 + TAX)) + '）／1点・3日間まで・人件費別</small></div>' +
         '<div class="sub">4日目以降は1日ごとに +' + yen(p.extra) + '（税別）｜在庫 ' + p.stock + '点</div>' +
         '<div class="qty"><button type="button" onclick="var i=document.getElementById(\'q\');i.value=Math.max(1,(+i.value||1)-1)">−</button><input id="q" type="number" min="1" max="' + p.stock + '" value="1" aria-label="数量"><button type="button" onclick="var i=document.getElementById(\'q\');i.value=(+i.value||0)+1">＋</button></div>' +
         '<button class="btn btn-navy" style="width:100%" data-add="' + p.id + '" data-qty-from="#q">見積リストに追加する</button>' +
@@ -194,7 +194,7 @@
           (setup ? '<div><span>設営・撤去スタッフ</span><span>別途お見積</span></div>' : '') +
           '<div><span>消費税（10%）</span><span>' + yen(tax) + '</span></div>' +
           '<div class="total"><span>概算合計</span><span>' + yen(total) + '</span></div>' +
-          '<span class="note">※概算です。正式なお見積は担当者よりご連絡します。税別' + yen(S.freeShippingThreshold) + '以上で配送料無料。</span>';
+          '<span class="note">※概算です。設営・撤去・運営スタッフの人件費は含みません。正式なお見積は担当者よりご連絡します。税別' + yen(S.freeShippingThreshold) + '以上で配送料無料。</span>';
         $('#submit').disabled = !ids.length;
         var pb = $('#pay'); if (pb) { pb.style.display = S.checkoutEndpoint ? '' : 'none'; $('#payNote').style.display = S.checkoutEndpoint ? '' : 'none'; pb.disabled = !ids.length || setup; pb.textContent = setup ? 'カード払いは見積後にご案内します' : 'カードで支払って予約する（' + yen(total) + '）'; }
         window.__quote = { ids: ids, o: o, d: d, sub: sub, ship: ship, disc: disc, tax: tax, total: total, shipLabel: shipLabel, setup: setup };
