@@ -45,14 +45,15 @@
       var v = el.getAttribute('data-s').split('.').reduce(function (o, k) { return o && o[k]; }, S);
       if (v != null) el.textContent = v;
     });
-    $$('[data-href-tel]').forEach(function (el) { el.href = 'tel:' + S.tel.replace(/[^0-9+]/g, ''); });
+    if (S.tel) { $$('[data-href-tel]').forEach(function (el) { el.href = 'tel:' + S.tel.replace(/[^0-9+]/g, ''); }); }
+    else { $$('[data-tel-only]').forEach(function (el) { el.remove(); }); }
     $$('[data-href-mail]').forEach(function (el) { el.href = 'mailto:' + S.email; });
   }
   function header() {
     var h = $('#site-header'); if (!h) return;
     h.innerHTML =
       '<div class="topbar"><div class="wrap"><span>' + esc(S.pref) + '全域対応のイベント備品レンタル</span>' +
-      '<span class="hide-sp">お電話 <a data-href-tel href="#">' + esc(S.tel) + '</a>　' + esc(S.telNote) + '</span></div></div>' +
+      '<span class="hide-sp">' + (S.tel ? 'お電話 <a data-href-tel href="#">' + esc(S.tel) + '</a>　' + esc(S.telNote) : 'お問い合わせ <a data-href-mail href="#">' + esc(S.email) + '</a>') + '</span></div></div>' +
       '<header class="hd"><div class="wrap in">' +
       '<a class="brand" href="index.html"><img class="slogo" src="' + esc(S.logo) + '" alt="' + esc(S.siteName) + '"><small class="by">by Pavilitas</small></a>' +
       '<form class="hsearch" action="products.html" role="search"><input name="q" placeholder="商品名で探す（例：テント、発電機）" aria-label="商品検索"><button aria-label="検索">' + icon('search') + '</button></form>' +
@@ -67,12 +68,12 @@
     f.innerHTML =
       '<footer class="ft"><div class="wrap"><div class="cols">' +
       '<div><a class="fplate" href="index.html"><img src="' + esc(S.logo) + '" alt="' + esc(S.siteName) + '"></a>' +
-      '<p style="margin-top:14px">' + esc(S.office.name) + '<br>' + esc(S.office.address) + '<br>TEL ' + esc(S.tel) + '<br>' + esc(S.email) + '</p></div>' +
+      '<p style="margin-top:14px">' + [esc(S.office.name), esc(S.office.address), S.tel ? 'TEL ' + esc(S.tel) : '', esc(S.email)].filter(Boolean).join('<br>') + '</p></div>' +
       '<div><h4>商品カテゴリ</h4><ul>' + cats + '</ul></div>' +
       '<div><h4>ご利用案内</h4><ul><li><a href="areas.html">地域から探す</a></li><li><a href="guide.html#flow">ご利用の流れ</a></li><li><a href="guide.html#price">料金・期間</a></li><li><a href="guide.html#delivery">配送・設営</a></li><li><a href="guide.html#cancel">キャンセル</a></li><li><a href="guide.html#faq">よくある質問</a></li><li><a href="guide.html#terms">レンタル約款</a></li></ul></div>' +
       '<div><h4>会社情報</h4><ul><li><a href="company.html">会社案内</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="company.html#privacy">個人情報の取り扱い</a></li><li><a href="tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="' + esc(S.company.url) + '" target="_blank" rel="noopener">Pavilitas 公式サイト</a></li></ul></div>' +
       '</div><div class="copy"><span>© ' + new Date().getFullYear() + ' ' + esc(S.siteName) + ' / 運営：' + esc(S.company.name) + '</span><img src="assets/img/logo-h-white.png" alt="Pavilitas"></div></div></footer>' +
-      '<div class="mbar"><a class="t" data-href-tel href="#">電話で相談</a><a class="q" href="quote.html">見積リスト（<span class="qcount">0</span>）</a></div>';
+      '<div class="mbar">' + (S.tel ? '<a class="t" data-href-tel href="#">電話で相談</a>' : '<a class="t" href="contact.html">お問い合わせ</a>') + '<a class="q" href="quote.html">見積リスト（<span class="qcount">0</span>）</a></div>';
   }
 
   function card(p) {
@@ -262,7 +263,7 @@
     if (S.formEndpoint) {
       fetch(S.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ kind: kind, site: S.slug, email: v('email'), message: body }) })
         .then(function (r) { if (!r.ok) throw 0; done(); })
-        .catch(function () { alert('送信に失敗しました。お手数ですがお電話（' + S.tel + '）でご連絡ください。'); });
+        .catch(function () { alert('送信に失敗しました。お手数ですが ' + S.email + ' までメールでご連絡ください。'); });
     } else {
       location.href = 'mailto:' + S.email + '?subject=' + encodeURIComponent('【' + S.siteName + '】' + kind + '（' + v('name') + '様）') + '&body=' + encodeURIComponent(body);
       setTimeout(done, 800);
