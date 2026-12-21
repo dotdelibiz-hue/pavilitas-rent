@@ -44,12 +44,12 @@ window.PRODUCTS = [
     spec: { "サイズ": "1800×1200mm", "素材": "ポリエステル" }, desc: "受付・式典用。クリーニング済みでお届け。" },
 
   // 発電機・電源・照明
-  { id: "P-001", cat: "power", name: "インバーター発電機 2000W", price: 7700, extra: 1540, stock: 14, icon: "power", popular: true, setup: false,
+  { id: "P-001", cat: "power", name: "インバーター発電機 2000W", price: 13200, extra: 2640, stock: 14, icon: "power", popular: true, setup: false,
     spec: { "定格出力": "1.6kVA", "燃料": "ガソリン（満タン返却）", "連続運転": "約4時間", "騒音": "約53dB" },
     desc: "キッチンカー・屋台・照明用の定番機。精密機器にも使える正弦波出力。" },
-  { id: "P-002", cat: "power", name: "インバーター発電機 2500W", price: 9900, extra: 1980, stock: 1, icon: "power", setup: false,
+  { id: "P-002", cat: "power", name: "インバーター発電機 2500W", price: 16500, extra: 3300, stock: 1, icon: "power", setup: false,
     spec: { "定格出力": "2.5kVA", "燃料": "ガソリン" }, desc: "電気ケトル・ホットプレートなど消費電力の大きい機器向け。" },
-  { id: "P-003", cat: "power", name: "インバーター発電機 1600W", price: 6600, extra: 1320, stock: 1, icon: "power", setup: false,
+  { id: "P-003", cat: "power", name: "インバーター発電機 1600W", price: 11000, extra: 2200, stock: 1, icon: "power", setup: false,
     spec: { "定格出力": "1.6kVA", "重量": "約20kg" }, desc: "照明やレジなど小電力用途に。軽量で持ち運びやすいモデル。" },
   { id: "P-004", cat: "power", name: "コードリール 30m", price: 1100, extra: 220, stock: 10, icon: "reel", setup: false,
     spec: { "長さ": "30m", "容量": "15A（巻いたまま7A）", "口数": "4口" }, desc: "屋外対応の防雨型。" },
@@ -86,9 +86,9 @@ window.PRODUCTS = [
     spec: { "内容": "コーン5本・バー4本" }, desc: "駐車場・搬入路の区分けに。" },
 
   // 音響・映像
-  { id: "A-001", cat: "av", name: "ポータブルPAセット（マイク2本）", price: 11000, extra: 2200, stock: 1, icon: "speaker", popular: true, setup: true,
+  { id: "A-001", cat: "av", name: "ポータブルPAセット（マイク2本）", price: 22000, extra: 4400, stock: 1, icon: "speaker", popular: true, setup: true,
     spec: { "出力": "約150W", "内容": "スピーカー・ミキサー・ワイヤレスマイク2本・スタンド" }, desc: "開会式・ステージMC・ビンゴ大会に。オペレーター派遣も可能です。" },
-  { id: "A-002", cat: "av", name: "ワイヤレスマイク（追加1本）", price: 2200, extra: 440, stock: 4, icon: "mic", setup: false,
+  { id: "A-002", cat: "av", name: "ワイヤレスマイク（追加1本）", price: 3300, extra: 660, stock: 4, icon: "mic", setup: false,
     spec: { "方式": "B帯" }, desc: "PAセットへの追加用。" },
   { id: "A-003", cat: "av", name: "プロジェクター＋100インチスクリーン", price: 13200, extra: 2640, stock: 2, icon: "projector", setup: true,
     spec: { "明るさ": "5,000lm", "スクリーン": "100インチ自立式" }, desc: "説明会・上映会・屋内イベントに。" },
