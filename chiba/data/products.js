@@ -121,9 +121,7 @@ window.PRODUCTS = [
   { id: "L-001", cat: "logistics", name: "平台車", price: 1100, extra: 220, stock: 1, icon: "cart", setup: false,
     spec: { "耐荷重": "約150kg" }, desc: "搬入出に。" },
   { id: "L-002", cat: "logistics", name: "かご台車（ロールボックス）", price: 1650, extra: 330, stock: 3, icon: "cart", setup: false,
-    spec: { "サイズ": "W800×D600×H1700mm" }, desc: "大量の備品をまとめて運搬。" },
-  { id: "L-003", cat: "logistics", name: "折りたたみコンテナ（50L）", price: 330, extra: 66, stock: 8, icon: "box", setup: false,
-    spec: { "容量": "約50L" }, desc: "小物の仕分け・保管に。" }
+    spec: { "サイズ": "W800×D600×H1700mm" }, desc: "大量の備品をまとめて運搬。" }
 ];
 
 /* 主催者向けパック（規模の目安つき） */
