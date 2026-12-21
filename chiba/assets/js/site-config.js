@@ -141,7 +141,11 @@ window.SITE = {
  },
  "logo": "assets/img/logos/fes-chiba.png",
  "analytics": {
-  "ga4": "G-5NEP48GN3W"
+  "ga4": [
+   "G-5NEP48GN3W",
+   "G-K5C8WQFP3G"
+  ],
+  "_note": "1つ目=レンタル専用プロパティ / 2つ目=Pavilitas 全サイト共通"
  }
 };
 (function(r){r.style.setProperty('--gold','#e3b530');r.style.setProperty('--navy','#16317a');})(document.documentElement);
