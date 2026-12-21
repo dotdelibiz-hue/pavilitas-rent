@@ -5,7 +5,7 @@
  */
 window.CATEGORIES = [
   { id: "tent",    name: "テント・タープ",       en: "TENT",      icon: "tent",      desc: "ゴリラワンタッチテントから大型集会テントまで" },
-  { id: "table",   name: "テーブル・チェア",     en: "FURNITURE", icon: "chair",     desc: "会議机・丸椅子・長椅子・クロス" },
+  { id: "table",   name: "テーブル・チェア",     en: "FURNITURE", icon: "chair",     desc: "ビアテーブル・丸椅子・長椅子・クロス" },
   { id: "power",   name: "発電機・電源・照明",   en: "POWER",     icon: "power",     desc: "インバーター発電機・コードリール・投光器" },
   { id: "season",  name: "冷暖房・季節用品",     en: "SEASONAL",  icon: "season",    desc: "こたつ・ヒーター・ミストファン" },
   { id: "venue",   name: "会場設営・サイン",     en: "VENUE",     icon: "venue",     desc: "トラスゲート・看板・のぼり・バリケード" },
@@ -30,8 +30,8 @@ window.PRODUCTS = [
     spec: { "重量": "20kg", "形状": "脚かぶせ型" }, desc: "屋外ではテント1張につき4個以上を推奨します。" },
 
   // テーブル・チェア
-  { id: "F-001", cat: "table", name: "会議用テーブル 1800×450", price: 1100, extra: 220, stock: 40, icon: "table", popular: true, setup: false,
-    spec: { "サイズ": "W1800×D450×H700mm", "重量": "約13kg" }, desc: "受付・物販・客席に使える折りたたみ長机。" },
+  { id: "F-001", cat: "table", name: "ビアテーブル", price: 1100, extra: 220, stock: 40, icon: "table", popular: true, setup: false,
+    spec: { "サイズ": "W1800mm（目安）", "仕様": "折りたたみ式" }, desc: "フェスの客席・受付・物販に使える定番の折りたたみテーブル。" },
   { id: "F-002", cat: "table", name: "高強度テーブル 1800×600", price: 1650, extra: 330, stock: 20, icon: "table", setup: false,
     spec: { "サイズ": "W1800×D600×H700mm", "耐荷重": "約100kg" }, desc: "調理機器や重い商材を載せる用途に。" },
   { id: "F-003", cat: "table", name: "丸椅子（スタッキング）", price: 220, extra: 44, stock: 300, icon: "stool", popular: true, setup: false,
@@ -133,7 +133,7 @@ window.PACKS = [
     note: "本部・救護・休憩・物販テント12張、客席200席、入場ゲート、ステージ音響、縁日5種、提灯40灯、熱中症対策まで" },
   { id: "pack-marche", name: "マルシェ主催パック（出店20ブース）",
     items: [["T-001",1],["T-002",20],["T-005",84],["F-001",42],["F-003",60],["V-003",10],["V-002",4],["P-001",2],["P-004",4]],
-    note: "出店者20ブース分（2m×2mテント・長机2台・椅子3脚）を主催者がまとめて手配。本部テント・案内看板・のぼり付き" },
+    note: "出店者20ブース分（2m×2mテント・ビアテーブル2台・椅子3脚）を主催者がまとめて手配。本部テント・案内看板・のぼり付き" },
   { id: "pack-winter", name: "こたつフェス主催パック（こたつ40卓）",
     items: [["S-001",40],["T-001",6],["T-004",12],["T-005",24],["S-003",2],["P-001",6],["P-004",8],["V-004",30],["F-001",6]],
     note: "こたつ40卓（160席）＋囲いテント6張＋ジェットヒーター・発電機・提灯" }
