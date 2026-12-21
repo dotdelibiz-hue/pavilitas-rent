@@ -139,6 +139,9 @@ window.SITE = {
   "cancel": "出荷日の7日前まで無料、6日前〜前日はレンタル料の30%、当日以降は100%＋配送料実費。雨天・荒天による中止は出荷前日までのご連絡で無料。在庫を確保できなかった場合は全額返金します。",
   "defect": "お届けした商品に不具合があった場合はご連絡ください。代替品の手配または該当分の返金で対応します。"
  },
- "logo": "assets/img/logos/fes-chiba.png"
+ "logo": "assets/img/logos/fes-chiba.png",
+ "analytics": {
+  "ga4": "G-5NEP48GN3W"
+ }
 };
 (function(r){r.style.setProperty('--gold','#e3b530');r.style.setProperty('--navy','#16317a');})(document.documentElement);
