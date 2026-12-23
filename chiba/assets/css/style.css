@@ -318,3 +318,22 @@ section.alt{background:var(--bg)}
 .ccard img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .ccard div{padding:14px 16px}.ccard h2{font-size:16px;color:var(--navy-d);line-height:1.5;margin:4px 0 6px;border:0;padding:0}
 .ccard p{font-size:13px;color:var(--gray)}.ccard .tag{font-size:11px}
+/* 見出しを親しみやすい丸ゴシックに（フェスらしく）＋自然な位置で改行 */
+.hero h1,.sec-hd h2,.cta h2,.phd h1,.pd h1,.doc h2,.doc h3{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-weight:900;letter-spacing:.04em}
+.phd h1,.hero h1,.pd h1,.doc h2{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+/* 挿絵は横幅いっぱいにしない（PC・スマホとも） */
+.col-hero{display:block;width:72%;max-width:560px;margin:10px auto 6px}
+.doc figure{width:70%;max-width:480px;margin:24px auto}
+.col-hero+small,.doc figcaption{text-align:center}
+@media (max-width:640px){.col-hero{width:80%}.doc figure{width:80%}}
+/* カードも横幅いっぱいに1枚だけ広げない（PC・スマホとも） */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,220px));gap:14px;justify-content:start}
+.grid{grid-template-columns:repeat(auto-fill,minmax(220px,260px));justify-content:start}
+.packs{grid-template-columns:repeat(auto-fit,minmax(260px,340px));justify-content:center}
+.area{grid-template-columns:repeat(auto-fit,minmax(280px,360px));justify-content:center}
+.ccards{grid-template-columns:repeat(auto-fill,minmax(200px,260px))!important;justify-content:start}
+@media (max-width:640px){
+  .pgrid,.grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px}
+  .packs,.area{grid-template-columns:minmax(0,1fr);max-width:82%;margin-left:auto;margin-right:auto}
+  .ccards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
