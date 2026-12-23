@@ -337,3 +337,8 @@ section.alt{background:var(--bg)}
   .packs,.area{grid-template-columns:minmax(0,1fr);max-width:82%;margin-left:auto;margin-right:auto}
   .ccards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+/* 実写の商品写真（ゴリラテント＝青白テント） */
+.ph.has-img{background:#eef3fa}
+.ph.has-img img{width:100%;height:100%;object-fit:contain;display:block}
+@media (max-width:640px){.pd .ph{width:80%;margin:0 auto}}
+.col-hero{height:auto!important;aspect-ratio:16/9;object-fit:cover}

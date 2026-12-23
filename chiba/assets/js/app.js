@@ -76,9 +76,10 @@
       '<div class="mbar">' + (S.tel ? '<a class="t" data-href-tel href="#">電話で相談</a>' : '<a class="t" href="contact.html">お問い合わせ</a>') + '<a class="q" href="quote.html">見積リスト（<span class="qcount">0</span>）</a></div>';
   }
 
+  function pic(p) { return p.img ? '<img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy">' : icon(p.icon); }
   function card(p) {
     var low = p.stock <= 2;
-    return '<article class="pc"><a class="ph" href="product.html?id=' + p.id + '">' + icon(p.icon) + (p.popular ? '<span class="badge">人気</span>' : '') + '</a>' +
+    return '<article class="pc"><a class="ph' + (p.img ? ' has-img' : '') + '" href="product.html?id=' + p.id + '">' + pic(p) + (p.popular ? '<span class="badge">人気</span>' : '') + '</a>' +
       '<div class="bd"><span class="code">' + p.id + '｜' + esc(catName(p.cat)) + '</span><h3><a href="product.html?id=' + p.id + '">' + esc(p.name) + '</a></h3>' +
       '<span class="stock' + (low ? ' low' : '') + '">在庫 ' + p.stock + (low ? '（残りわずか）' : '') + '</span>' +
       '<div class="price">' + yen(p.price) + '<small>税別・人件費別／3日まで</small></div>' +
@@ -139,7 +140,7 @@
       $('#crumb-cur').textContent = p.name;
       var specRows = Object.keys(p.spec).map(function (k) { return '<tr><th>' + esc(k) + '</th><td>' + esc(p.spec[k]) + '</td></tr>'; }).join('');
       $('#pd').innerHTML =
-        '<div><div class="ph">' + icon(p.icon) + '</div><p class="ph-note">※商品写真は準備中です（イメージ）</p></div>' +
+        '<div><div class="ph' + (p.img ? ' has-img' : '') + '">' + pic(p) + '</div><p class="ph-note">' + (p.img ? '※当社の使用風景より（天幕の柄・色は在庫により異なる場合があります）' : '※商品写真は準備中です（イメージ）') + '</p></div>' +
         '<div><span class="code">商品コード ' + p.id + '</span><h1>' + esc(p.name) + '</h1>' +
         '<div class="tagset"><span class="tag">' + esc(catName(p.cat)) + '</span>' + (p.popular ? '<span class="tag gold">人気</span>' : '') + (p.setup ? '<span class="tag gold">設営スタッフ対応可</span>' : '') + '</div>' +
         '<p class="desc">' + esc(p.desc) + '</p>' +
