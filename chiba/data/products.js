@@ -30,7 +30,7 @@ window.PRODUCTS = [
     spec: { "重量": "20kg", "形状": "脚かぶせ型" }, desc: "屋外ではテント1張につき4個以上を推奨します。" },
 
   // テーブル・チェア
-  { id: "F-001", cat: "table", name: "ビアテーブル", price: 1100, extra: 220, stock: 40, icon: "table", popular: true, setup: false,
+  { id: "F-001", cat: "table", img: "assets/img/products/beer-table.jpg", name: "ビアテーブル", price: 1100, extra: 220, stock: 40, icon: "table", popular: true, setup: false,
     spec: { "サイズ": "W1800mm（目安）", "仕様": "折りたたみ式" }, desc: "フェスの客席・受付・物販に使える定番の折りたたみテーブル。" },
   { id: "F-002", cat: "table", name: "高強度テーブル 1800×600", price: 1650, extra: 330, stock: 20, icon: "table", setup: false,
     spec: { "サイズ": "W1800×D600×H700mm", "耐荷重": "約100kg" }, desc: "調理機器や重い商材を載せる用途に。" },
