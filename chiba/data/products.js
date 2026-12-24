@@ -17,12 +17,12 @@ window.CATEGORIES = [
 
 window.PRODUCTS = [
   // テント
-  { id: "T-001", cat: "tent", img: "assets/img/products/gorilla-tent.jpg?v=3", name: "ゴリラワンタッチテント 3.0m×6.0m", price: 16500, extra: 3300, stock: 8, icon: "tent", popular: true, setup: true,
+  { id: "T-001", imgNote: "イメージ（当社の青白テントをもとにAIで作成）", cat: "tent", img: "assets/img/products/gorilla-tent.jpg?v=3", name: "ゴリラワンタッチテント 3.0m×6.0m", price: 16500, extra: 3300, stock: 8, icon: "tent", popular: true, setup: true,
     spec: { "サイズ": "W6.0×D3.0×H2.6m", "重量": "約45kg", "材質": "スチールフレーム／ターポリン天幕" },
     desc: "物販ブースや受付、休憩所に。大人2名で約10分で設営できます。横幕・ウエイトは別途。" },
   { id: "T-002", cat: "tent", name: "ワンタッチテント 2.0m×2.0m", price: 6600, extra: 1320, stock: 24, icon: "tent", setup: false,
     spec: { "サイズ": "W2.0×D2.0×H2.5m", "重量": "約18kg" }, desc: "マルシェ・フリマの1区画にちょうど良いサイズ。" },
-  { id: "T-003", cat: "tent", img: "assets/img/products/gorilla-tent.jpg?v=3", name: "ゴリラワンタッチテント 3.0m×3.0m", price: 9900, extra: 1980, stock: 6, icon: "tent", popular: true, setup: false,
+  { id: "T-003", imgNote: "イメージ（当社の青白テントをもとにAIで作成）", cat: "tent", img: "assets/img/products/gorilla-tent.jpg?v=3", name: "ゴリラワンタッチテント 3.0m×3.0m", price: 9900, extra: 1980, stock: 6, icon: "tent", popular: true, setup: false,
     spec: { "サイズ": "W3.0×D3.0×H2.6m", "重量": "約28kg" }, desc: "キッチンカー横の客席や救護所など汎用性の高い定番サイズ。" },
   { id: "T-004", cat: "tent", name: "テント用 横幕（3m用）", price: 1650, extra: 330, stock: 20, icon: "tent", setup: false,
     spec: { "サイズ": "3.0m幅", "色": "白" }, desc: "風よけ・目隠しに。マジックテープで取り付け。" },
@@ -30,11 +30,11 @@ window.PRODUCTS = [
     spec: { "重量": "20kg", "形状": "脚かぶせ型" }, desc: "屋外ではテント1張につき4個以上を推奨します。" },
 
   // テーブル・チェア
-  { id: "F-001", cat: "table", img: "assets/img/products/beer-table.jpg", name: "ビアテーブル", price: 1100, extra: 220, stock: 40, icon: "table", popular: true, setup: false,
+  { id: "F-001", imgNote: "当社の使用風景より（背景を一部整えています）", cat: "table", img: "assets/img/products/beer-table.jpg", name: "ビアテーブル", price: 1100, extra: 220, stock: 40, icon: "table", popular: true, setup: false,
     spec: { "サイズ": "W1800mm（目安）", "仕様": "折りたたみ式" }, desc: "フェスの客席・受付・物販に使える定番の折りたたみテーブル。" },
   { id: "F-002", cat: "table", name: "高強度テーブル 1800×600", price: 1650, extra: 330, stock: 20, icon: "table", setup: false,
     spec: { "サイズ": "W1800×D600×H700mm", "耐荷重": "約100kg" }, desc: "調理機器や重い商材を載せる用途に。" },
-  { id: "F-003", cat: "table", name: "丸椅子（スタッキング）", price: 220, extra: 44, stock: 300, icon: "stool", popular: true, setup: false,
+  { id: "F-003", img: "assets/img/products/round-stool.jpg", imgNote: "イメージ（AIで作成）", cat: "table", name: "丸椅子（スタッキング）", price: 220, extra: 44, stock: 300, icon: "stool", popular: true, setup: false,
     spec: { "座面高": "約450mm", "重量": "約1.5kg" }, desc: "10脚単位でのご注文がおすすめ。屋外の客席に。" },
   { id: "F-004", cat: "table", name: "パイプ椅子", price: 330, extra: 66, stock: 120, icon: "chair", setup: false,
     spec: { "座面高": "約430mm" }, desc: "式典・説明会・セミナーに。" },
@@ -44,14 +44,14 @@ window.PRODUCTS = [
     spec: { "サイズ": "1800×1200mm", "素材": "ポリエステル" }, desc: "受付・式典用。クリーニング済みでお届け。" },
 
   // 発電機・電源・照明
-  { id: "P-001", cat: "power", name: "インバーター発電機 2000W", price: 13200, extra: 2640, stock: 14, icon: "power", popular: true, setup: false,
+  { id: "P-001", img: "assets/img/products/generator.jpg", imgNote: "イメージ（AIで作成）", cat: "power", name: "インバーター発電機 2000W", price: 13200, extra: 2640, stock: 14, icon: "power", popular: true, setup: false,
     spec: { "定格出力": "1.6kVA", "燃料": "ガソリン（満タン返却）", "連続運転": "約4時間", "騒音": "約53dB" },
     desc: "キッチンカー・屋台・照明用の定番機。精密機器にも使える正弦波出力。" },
-  { id: "P-002", cat: "power", name: "インバーター発電機 2500W", price: 16500, extra: 3300, stock: 1, icon: "power", setup: false,
+  { id: "P-002", img: "assets/img/products/generator.jpg", imgNote: "イメージ（AIで作成）", cat: "power", name: "インバーター発電機 2500W", price: 16500, extra: 3300, stock: 1, icon: "power", setup: false,
     spec: { "定格出力": "2.5kVA", "燃料": "ガソリン" }, desc: "電気ケトル・ホットプレートなど消費電力の大きい機器向け。" },
-  { id: "P-003", cat: "power", name: "インバーター発電機 1600W", price: 11000, extra: 2200, stock: 1, icon: "power", setup: false,
+  { id: "P-003", img: "assets/img/products/generator.jpg", imgNote: "イメージ（AIで作成）", cat: "power", name: "インバーター発電機 1600W", price: 11000, extra: 2200, stock: 1, icon: "power", setup: false,
     spec: { "定格出力": "1.6kVA", "重量": "約20kg" }, desc: "照明やレジなど小電力用途に。軽量で持ち運びやすいモデル。" },
-  { id: "P-004", cat: "power", name: "コードリール 30m", price: 1100, extra: 220, stock: 10, icon: "reel", setup: false,
+  { id: "P-004", img: "assets/img/products/cord-reel.jpg", imgNote: "イメージ（当社の使用風景をもとにAIで作成）", cat: "power", name: "コードリール 30m", price: 1100, extra: 220, stock: 10, icon: "reel", setup: false,
     spec: { "長さ": "30m", "容量": "15A（巻いたまま7A）", "口数": "4口" }, desc: "屋外対応の防雨型。" },
   { id: "P-005", cat: "power", name: "延長コード 10m", price: 440, extra: 88, stock: 20, icon: "plug", setup: false,
     spec: { "長さ": "10m", "口数": "3口" }, desc: "ブース内の配線に。" },
@@ -61,7 +61,7 @@ window.PRODUCTS = [
     spec: { "長さ": "10m", "灯数": "10灯（LED電球付）" }, desc: "屋台の雰囲気づくりに。" },
 
   // 季節
-  { id: "S-001", cat: "season", name: "こたつセット（こたつ・布団・畳シート）", price: 5500, extra: 1100, stock: 40, icon: "kotatsu", popular: true, setup: true,
+  { id: "S-001", img: "assets/img/products/kotatsu.jpg", imgNote: "イメージ（当社の使用風景をもとにAIで作成）", cat: "season", name: "こたつセット（こたつ・布団・畳シート）", price: 5500, extra: 1100, stock: 40, icon: "kotatsu", popular: true, setup: true,
     spec: { "サイズ": "天板 750×750mm", "セット内容": "こたつ本体・掛け布団・たたみシート" },
     desc: "冬の屋外イベントで大人気の「こたつ席」。電源（発電機または商用電源）が必要です。" },
   { id: "S-002", cat: "season", name: "置き畳（1枚）", price: 770, extra: 154, stock: 12, icon: "tatami", setup: false,
@@ -72,7 +72,7 @@ window.PRODUCTS = [
     spec: { "給水": "タンク式／水道直結", "電源": "AC100V" }, desc: "夏祭り・スポーツ大会の熱中症対策に。" },
 
   // 会場設営
-  { id: "V-001", cat: "venue", name: "トラスゲート W5m×H3.5m", price: 33000, extra: 6600, stock: 2, icon: "gate", popular: true, setup: true,
+  { id: "V-001", img: "assets/img/products/truss-gate.jpg", imgNote: "イメージ（当社の使用風景をもとにAIで作成）", cat: "venue", name: "トラスゲート W5m×H3.5m", price: 33000, extra: 6600, stock: 2, icon: "gate", popular: true, setup: true,
     spec: { "サイズ": "W5.0×H3.5m（目安）", "材質": "アルミトラス" }, desc: "入場ゲート・フォトスポットに。バナー取り付け可。設営スタッフ付きプランあり。" },
   { id: "V-002", cat: "venue", name: "A型看板（A1サイズ）", price: 1650, extra: 330, stock: 10, icon: "sign", setup: false,
     spec: { "掲示面": "A1両面" }, desc: "案内・メニュー掲示に。" },
@@ -86,7 +86,7 @@ window.PRODUCTS = [
     spec: { "内容": "コーン5本・バー4本" }, desc: "駐車場・搬入路の区分けに。" },
 
   // 音響・映像
-  { id: "A-001", cat: "av", name: "ポータブルPAセット（マイク2本）", price: 22000, extra: 4400, stock: 1, icon: "speaker", popular: true, setup: true,
+  { id: "A-001", img: "assets/img/products/pa-set.jpg", imgNote: "イメージ（当社の使用風景をもとにAIで作成）", cat: "av", name: "ポータブルPAセット（マイク2本）", price: 22000, extra: 4400, stock: 1, icon: "speaker", popular: true, setup: true,
     spec: { "出力": "約150W", "内容": "スピーカー・ミキサー・ワイヤレスマイク2本・スタンド" }, desc: "開会式・ステージMC・ビンゴ大会に。オペレーター派遣も可能です。" },
   { id: "A-002", cat: "av", name: "ワイヤレスマイク（追加1本）", price: 3300, extra: 660, stock: 4, icon: "mic", setup: false,
     spec: { "方式": "B帯" }, desc: "PAセットへの追加用。" },
@@ -96,7 +96,7 @@ window.PRODUCTS = [
     spec: { "入力": "HDMI×2" }, desc: "受付案内・サイネージに。" },
 
   // 縁日
-  { id: "E-001", cat: "festival", name: "射的セット", price: 16500, extra: 3300, stock: 1, icon: "target", popular: true, setup: true,
+  { id: "E-001", img: "assets/img/products/shateki.jpg", imgNote: "当社の使用風景より", cat: "festival", name: "射的セット", price: 16500, extra: 3300, stock: 1, icon: "target", popular: true, setup: true,
     spec: { "内容": "コルク銃3丁・景品台・的" }, desc: "お祭り・子ども会の人気No.1。景品の手配もご相談ください。" },
   { id: "E-002", cat: "festival", name: "輪投げセット", price: 6600, extra: 1320, stock: 1, icon: "ring", setup: false,
     spec: { "内容": "輪10本・的台" }, desc: "小さなお子さまでも遊べる定番ゲーム。" },
