@@ -17,12 +17,12 @@ window.CATEGORIES = [
 
 window.PRODUCTS = [
   // テント
-  { id: "T-001", cat: "tent", img: "assets/img/products/gorilla-tent.jpg?v=2", name: "ゴリラワンタッチテント 3.0m×6.0m", price: 16500, extra: 3300, stock: 8, icon: "tent", popular: true, setup: true,
+  { id: "T-001", cat: "tent", img: "assets/img/products/gorilla-tent.jpg?v=3", name: "ゴリラワンタッチテント 3.0m×6.0m", price: 16500, extra: 3300, stock: 8, icon: "tent", popular: true, setup: true,
     spec: { "サイズ": "W6.0×D3.0×H2.6m", "重量": "約45kg", "材質": "スチールフレーム／ターポリン天幕" },
     desc: "物販ブースや受付、休憩所に。大人2名で約10分で設営できます。横幕・ウエイトは別途。" },
   { id: "T-002", cat: "tent", name: "ワンタッチテント 2.0m×2.0m", price: 6600, extra: 1320, stock: 24, icon: "tent", setup: false,
     spec: { "サイズ": "W2.0×D2.0×H2.5m", "重量": "約18kg" }, desc: "マルシェ・フリマの1区画にちょうど良いサイズ。" },
-  { id: "T-003", cat: "tent", img: "assets/img/products/gorilla-tent.jpg?v=2", name: "ゴリラワンタッチテント 3.0m×3.0m", price: 9900, extra: 1980, stock: 6, icon: "tent", popular: true, setup: false,
+  { id: "T-003", cat: "tent", img: "assets/img/products/gorilla-tent.jpg?v=3", name: "ゴリラワンタッチテント 3.0m×3.0m", price: 9900, extra: 1980, stock: 6, icon: "tent", popular: true, setup: false,
     spec: { "サイズ": "W3.0×D3.0×H2.6m", "重量": "約28kg" }, desc: "キッチンカー横の客席や救護所など汎用性の高い定番サイズ。" },
   { id: "T-004", cat: "tent", name: "テント用 横幕（3m用）", price: 1650, extra: 330, stock: 20, icon: "tent", setup: false,
     spec: { "サイズ": "3.0m幅", "色": "白" }, desc: "風よけ・目隠しに。マジックテープで取り付け。" },

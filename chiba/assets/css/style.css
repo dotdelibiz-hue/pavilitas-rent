@@ -339,11 +339,6 @@ section.alt{background:var(--bg)}
 }
 /* 実写の商品写真（ゴリラテント＝青白テント） */
 .ph.has-img{background:#eef3fa}
-.ph.has-img img{width:100%;height:100%;object-fit:contain;display:block}
+.ph.has-img img{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:640px){.pd .ph{width:80%;margin:0 auto}}
 .col-hero{height:auto!important;aspect-ratio:16/9;object-fit:cover}
-/* コラム本文の箇条書きに記号と番号を出す */
-article.doc>ul,article.doc>ol{padding-left:1.5em;margin:12px 0}
-article.doc>ul{list-style:disc}article.doc>ol{list-style:decimal}
-article.doc>ul>li,article.doc>ol>li{margin:6px 0;line-height:1.85}
-article.doc>p a:not(.btn),article.doc>ul a,article.doc>ol a{color:var(--navy);text-decoration:underline}
