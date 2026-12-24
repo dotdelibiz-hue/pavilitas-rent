@@ -339,6 +339,6 @@ section.alt{background:var(--bg)}
 }
 /* 実写の商品写真（ゴリラテント＝青白テント） */
 .ph.has-img{background:#eef3fa}
-.ph.has-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.has-img img{width:100%;height:100%;object-fit:contain;display:block}
 @media (max-width:640px){.pd .ph{width:80%;margin:0 auto}}
 .col-hero{height:auto!important;aspect-ratio:16/9;object-fit:cover}
