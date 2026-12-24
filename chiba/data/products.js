@@ -28,6 +28,12 @@ window.PRODUCTS = [
     spec: { "サイズ": "3.0m幅", "色": "白" }, desc: "風よけ・目隠しに。マジックテープで取り付け。" },
   { id: "T-005", cat: "tent", name: "テント用 ウエイト 20kg", price: 880, extra: 176, stock: 120, icon: "weight", setup: false,
     spec: { "重量": "20kg", "形状": "脚かぶせ型" }, desc: "屋外ではテント1張につき4個以上を推奨します。" },
+  { id: "T-006", cat: "tent", name: "楽屋テント 2.0m×2.0m（四方幕付）", price: 8000, extra: 1600, stock: 5, icon: "tent", setup: false, isNew: true,
+    spec: { "サイズ": "W2.0×D2.0×H2.5m", "付属": "四方幕" }, desc: "出演者の着替え・控室や、救護・授乳スペースに。" },
+  { id: "T-007", cat: "tent", name: "紅白幕（3m×6mテント用）", price: 1300, extra: 260, stock: 3, icon: "flag", setup: false, isNew: true,
+    spec: { "対応": "3.0m×6.0mテント" }, desc: "お祭り・式典の受付や本部テントを華やかに。" },
+  { id: "T-008", cat: "tent", name: "白横幕（3m×6mテント用）", price: 1300, extra: 260, stock: 8, icon: "flag", setup: false, isNew: true,
+    spec: { "対応": "3.0m×6.0mテント" }, desc: "3m×6mテントの側面に付ける風よけ・目隠し用。" },
 
   // テーブル・チェア
   { id: "F-001", imgNote: "当社の使用風景より（背景を一部整えています）", cat: "table", img: "assets/img/products/beer-table.jpg", name: "ビアテーブル", price: 1100, extra: 220, stock: 40, icon: "table", popular: true, setup: false,
@@ -42,6 +48,10 @@ window.PRODUCTS = [
     spec: { "サイズ": "W1800×D300×H420mm" }, desc: "3人掛けの屋外用ベンチ。" },
   { id: "F-006", cat: "table", name: "テーブルクロス（白・1800用）", price: 550, extra: 110, stock: 40, icon: "cloth", setup: false,
     spec: { "サイズ": "1800×1200mm", "素材": "ポリエステル" }, desc: "受付・式典用。クリーニング済みでお届け。" },
+  { id: "F-007", cat: "table", name: "カフェテーブル（MDF天板）", price: 1800, extra: 360, stock: 9, icon: "table", setup: false, isNew: true,
+    spec: { "天板": "MDF" }, desc: "飲食エリアの立ち寄り席やワークショップに。" },
+  { id: "F-008", cat: "table", name: "キャンプチェア（2脚セット）", price: 900, extra: 180, stock: 3, icon: "chair", setup: false, isNew: true,
+    spec: { "内容": "折りたたみ椅子2脚" }, desc: "休憩所・出演者控室のくつろぎ席に。" },
 
   // 発電機・電源・照明
   { id: "P-001", img: "assets/img/products/generator.jpg", imgNote: "イメージ（AIで作成）", cat: "power", name: "インバーター発電機 2000W", price: 13200, extra: 2640, stock: 14, icon: "power", popular: true, setup: false,
@@ -59,6 +69,12 @@ window.PRODUCTS = [
     spec: { "明るさ": "約5,000lm", "電源": "AC100V" }, desc: "夜間の会場照明・搬入口照明に。" },
   { id: "P-007", cat: "power", name: "電球ソケットコード（10灯）", price: 1650, extra: 330, stock: 35, icon: "light", setup: false,
     spec: { "長さ": "10m", "灯数": "10灯（LED電球付）" }, desc: "屋台の雰囲気づくりに。" },
+  { id: "P-008", cat: "power", name: "LED投光器 80W（RGB・色変更）", price: 1800, extra: 360, stock: 8, icon: "light", setup: false, isNew: true,
+    spec: { "消費電力": "80W", "機能": "リモコンで色変更" }, desc: "ステージやトラスゲート、樹木のライトアップに。" },
+  { id: "P-009", cat: "power", name: "ストリングライト（屋外用）", price: 1800, extra: 360, stock: 36, icon: "light", setup: false, isNew: true,
+    spec: { "用途": "会場装飾" }, desc: "飲食エリアの頭上に張ると夜の雰囲気が一気に出ます。" },
+  { id: "P-010", cat: "power", name: "ミラーボールライト", price: 2500, extra: 500, stock: 4, icon: "light", setup: false, isNew: true,
+    spec: { "電源": "100V" }, desc: "ナイトマーケットやダンスステージの演出に。" },
 
   // 季節
   { id: "S-001", img: "assets/img/products/kotatsu.jpg", imgNote: "イメージ（当社の使用風景をもとにAIで作成）", cat: "season", name: "こたつセット（こたつ・布団・畳シート）", price: 5500, extra: 1100, stock: 40, icon: "kotatsu", popular: true, setup: true,
@@ -84,6 +100,10 @@ window.PRODUCTS = [
     spec: { "サイズ": "W1200×H800mm" }, desc: "動線誘導・立入禁止区域に。" },
   { id: "V-006", cat: "venue", name: "カラーコーン＋コーンバー（5セット）", price: 1650, extra: 330, stock: 10, icon: "cone", setup: false,
     spec: { "内容": "コーン5本・バー4本" }, desc: "駐車場・搬入路の区分けに。" },
+  { id: "V-007", cat: "venue", name: "レッドカーペット", price: 4400, extra: 880, stock: 1, icon: "venue", setup: false, isNew: true,
+    spec: { "用途": "入場・表彰" }, desc: "式典の入場や表彰式、フォトスポットに。" },
+  { id: "V-008", cat: "venue", name: "チェーンポール（セット）", price: 900, extra: 180, stock: 1, icon: "barricade", setup: false, isNew: true,
+    spec: { "用途": "整列・区画" }, desc: "受付の行列整理や立入禁止エリアの区切りに。" },
 
   // 音響・映像
   { id: "A-001", img: "assets/img/products/pa-set.jpg", imgNote: "イメージ（当社の使用風景をもとにAIで作成）", cat: "av", name: "ポータブルPAセット（マイク2本）", price: 22000, extra: 4400, stock: 1, icon: "speaker", popular: true, setup: true,
@@ -106,6 +126,10 @@ window.PRODUCTS = [
     spec: { "電源": "AC100V 1,000W" }, desc: "ザラメ・割り箸付きセットもご用意しています。" },
   { id: "E-005", cat: "festival", name: "かき氷機（電動）", price: 7700, extra: 1540, stock: 2, icon: "ice", setup: false,
     spec: { "電源": "AC100V" }, desc: "ブロック氷・バラ氷対応。シロップ別売。" },
+  { id: "E-006", cat: "festival", name: "抽選ガラポン", price: 2500, extra: 500, stock: 1, icon: "festival", setup: false, isNew: true,
+    spec: { "内容": "抽選器本体" }, desc: "スタンプラリーや来場者抽選会に。" },
+  { id: "E-007", cat: "festival", name: "どぶ漬け水槽（85cm）", price: 4400, extra: 880, stock: 2, icon: "box", setup: false, isNew: true,
+    spec: { "サイズ": "幅85cm" }, desc: "ラムネや缶ジュースを氷水で冷やして売る屋台に。" },
 
   // 厨房
   { id: "K-001", cat: "kitchen", name: "ステンレス作業台 1800", price: 4400, extra: 880, stock: 4, icon: "kitchen", setup: false,
@@ -129,6 +153,8 @@ window.PACKS = [
   { id: "pack-matsuri", name: "夏祭り主催パック（来場2,000〜3,000人）",
     items: [["T-001",6],["T-003",6],["T-004",12],["T-005",48],["F-001",40],["F-003",200],["F-005",8],["P-001",6],["P-004",8],["P-007",20],["P-006",6],["V-004",40],["V-001",1],["V-005",10],["V-006",4],["A-001",1],["A-002",2],["S-004",4],["E-001",1],["E-002",1],["E-003",1],["E-004",2],["E-005",2],["K-004",3]],
     note: "本部・救護・休憩・物販テント12張、客席200席、入場ゲート、ステージ音響、縁日5種、提灯40灯、熱中症対策まで" },
+  { id: "L-003", cat: "logistics", name: "水中ポンプ 900W", price: 2500, extra: 500, stock: 2, icon: "sink", setup: false, isNew: true,
+    spec: { "消費電力": "900W" }, desc: "雨天時のテント周りや水槽の排水に。" },
   { id: "pack-marche", name: "マルシェ主催パック（出店20ブース）",
     items: [["T-001",1],["T-002",20],["T-005",84],["F-001",42],["F-003",60],["V-003",10],["V-002",4],["P-001",2],["P-004",4]],
     note: "出店者20ブース分（2m×2mテント・ビアテーブル2台・椅子3脚）を主催者がまとめて手配。本部テント・案内看板・のぼり付き" },
