@@ -140,7 +140,7 @@
       $('#crumb-cur').textContent = p.name;
       var specRows = Object.keys(p.spec).map(function (k) { return '<tr><th>' + esc(k) + '</th><td>' + esc(p.spec[k]) + '</td></tr>'; }).join('');
       $('#pd').innerHTML =
-        '<div><div class="ph' + (p.img ? ' has-img' : '') + '">' + pic(p) + '</div><p class="ph-note">' + (p.img ? '※当社の使用風景より（天幕の柄・色は在庫により異なる場合があります）' : '※商品写真は準備中です（イメージ）') + '</p></div>' +
+        '<div><div class="ph' + (p.img ? ' has-img' : '') + '">' + pic(p) + '</div><p class="ph-note">' + (p.img ? '※当社の使用風景より。写真で切れていた右半分は左右反転で補っています' : '※商品写真は準備中です（イメージ）') + '</p></div>' +
         '<div><span class="code">商品コード ' + p.id + '</span><h1>' + esc(p.name) + '</h1>' +
         '<div class="tagset"><span class="tag">' + esc(catName(p.cat)) + '</span>' + (p.popular ? '<span class="tag gold">人気</span>' : '') + (p.setup ? '<span class="tag gold">設営スタッフ対応可</span>' : '') + '</div>' +
         '<p class="desc">' + esc(p.desc) + '</p>' +
