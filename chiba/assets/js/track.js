@@ -32,3 +32,13 @@
     else ev('lead_complete', {});
   }
 })();
+
+/* サイト計測（中央ハブの「サイト計測」に載る分）。PVは D1、ヒートマップ・録画は Microsoft Clarity「Pavilitas 全サイト」。氏名・連絡先を入力するページ（問い合わせ・見積・完了）は録画しない。 */
+(function () {
+  if (location.hostname !== "rent.pavilitas.co.jp") return;
+  function pv() {
+    try { navigator.sendBeacon("https://dotdeli-eigyo-site.dotdeli-biz.workers.dev/api/pv-beacon", JSON.stringify({ p: location.pathname, r: document.referrer })); } catch (e) {}
+  }
+  if (document.prerendering) document.addEventListener("prerenderingchange", pv, { once: true }); else pv();
+  if (!/\/(contact|quote|thanks)\.html$/.test(location.pathname)) (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zttn0llmme");
+})();
