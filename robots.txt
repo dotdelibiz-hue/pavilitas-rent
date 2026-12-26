@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://rent.pavilitas.co.jp/chiba/sitemap.xml
+Sitemap: https://rent.pavilitas.co.jp/sitemap.xml

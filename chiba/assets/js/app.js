@@ -59,7 +59,7 @@
       '<header class="hd"><div class="wrap in">' +
       '<a class="brand" href="index.html"><img class="slogo" src="' + esc(S.logo) + '" alt="' + esc(S.siteName) + '"><small class="by">by Pavilitas</small></a>' +
       '<form class="hsearch" action="products.html" role="search"><input name="q" placeholder="商品名で探す（例：テント、発電機）" aria-label="商品検索"><button aria-label="検索">' + icon('search') + '</button></form>' +
-      '<nav class="gnav" id="gnav"><a href="products.html">商品一覧</a><a href="index.html#packs">主催者向けパック</a><a href="guide.html">ご利用ガイド</a><a href="areas.html">地域から探す</a><a href="columns.html">コラム</a><a href="company.html">会社案内</a></nav>' +
+      '<nav class="gnav" id="gnav"><a href="products.html">商品一覧</a><a href="index.html#packs">主催者向けパック</a><a href="guide.html">ご利用ガイド</a><a href="areas.html">地域から探す</a><a href="/column/">コラム</a><a href="company.html">会社案内</a></nav>' +
       '<a class="qbtn" href="quote.html">' + icon('doc') + '<span class="lbl">見積リスト</span><span class="cnt qcount">0</span></a>' +
       '<button class="menu-btn" aria-label="メニュー" onclick="document.getElementById(\'gnav\').classList.toggle(\'open\')">☰</button>' +
       '</div></header>';
@@ -72,7 +72,7 @@
       '<div><a class="fplate" href="index.html"><img src="' + esc(S.logo) + '" alt="' + esc(S.siteName) + '"></a>' +
       '<p style="margin-top:14px">' + [esc(S.office.name), esc(S.office.address), S.tel ? 'TEL ' + esc(S.tel) : '', esc(S.email)].filter(Boolean).join('<br>') + '</p></div>' +
       '<div><h4>商品カテゴリ</h4><ul>' + cats + '</ul></div>' +
-      '<div><h4>ご利用案内</h4><ul><li><a href="areas.html">地域から探す</a></li><li><a href="columns.html">主催者向けコラム</a></li><li><a href="guide.html#flow">ご利用の流れ</a></li><li><a href="guide.html#price">料金・期間</a></li><li><a href="guide.html#delivery">配送・設営</a></li><li><a href="guide.html#cancel">キャンセル</a></li><li><a href="guide.html#faq">よくある質問</a></li><li><a href="guide.html#terms">レンタル約款</a></li></ul></div>' +
+      '<div><h4>ご利用案内</h4><ul><li><a href="areas.html">地域から探す</a></li><li><a href="/column/">主催者向けコラム</a></li><li><a href="guide.html#flow">ご利用の流れ</a></li><li><a href="guide.html#price">料金・期間</a></li><li><a href="guide.html#delivery">配送・設営</a></li><li><a href="guide.html#cancel">キャンセル</a></li><li><a href="guide.html#faq">よくある質問</a></li><li><a href="guide.html#terms">レンタル約款</a></li></ul></div>' +
       '<div><h4>会社情報</h4><ul><li><a href="company.html">会社案内</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="company.html#privacy">個人情報の取り扱い</a></li><li><a href="tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="' + esc(S.company.url) + '" target="_blank" rel="noopener">Pavilitas 公式サイト</a></li></ul></div>' +
       '</div><div class="copy"><span>© ' + new Date().getFullYear() + ' ' + esc(S.siteName) + ' / 運営：' + esc(S.company.name) + '</span><img src="assets/img/logo-h-white.png" alt="Pavilitas"></div></div></footer>' +
       '<div class="mbar">' + (S.tel ? '<a class="t" data-href-tel href="#">電話で相談</a>' : '<a class="t" href="contact.html">お問い合わせ</a>') + '<a class="q" href="quote.html">見積リスト（<span class="qcount">0</span>）</a></div>';

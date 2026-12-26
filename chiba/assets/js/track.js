@@ -20,7 +20,7 @@
     var h = a.getAttribute('href');
     if (/^mailto:/.test(h)) ev('contact_click', { method: 'email', page_type: page });
     else if (/^tel:/.test(h)) ev('contact_click', { method: 'tel', page_type: page });
-    else if (page === 'column' && a.closest('.btn, .pgrid, .ccard')) ev('column_cta', { link_url: h, article: location.pathname.split('/').pop() });
+    else if (page === 'column' && a.closest('.btn, .pgrid, .ccard')) ev('column_cta', { link_url: h, article: location.pathname.split('/').filter(Boolean).pop() });
   }, true);
   document.addEventListener('submit', function (e) {
     var f = e.target;
