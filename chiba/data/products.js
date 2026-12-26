@@ -5,6 +5,7 @@
  */
 window.CATEGORIES = [
   { id: "tent",    name: "テント・タープ",       en: "TENT",      icon: "tent",      desc: "ゴリラワンタッチテントから大型集会テントまで" },
+  { id: "hutte",   name: "ヒュッテ（木の小屋）", en: "HÜTTE",     icon: "hutte",     desc: "手動で立ち上げるスマート、丈夫で広いロイヤル" },
   { id: "table",   name: "テーブル・チェア",     en: "FURNITURE", icon: "chair",     desc: "ビアテーブル・丸椅子・長椅子・クロス" },
   { id: "power",   name: "発電機・電源・照明",   en: "POWER",     icon: "power",     desc: "インバーター発電機・コードリール・投光器" },
   { id: "season",  name: "冷暖房・季節用品",     en: "SEASONAL",  icon: "season",    desc: "こたつ・ヒーター・ミストファン" },
@@ -34,6 +35,17 @@ window.PRODUCTS = [
     spec: { "対応": "3.0m×6.0mテント" }, desc: "お祭り・式典の受付や本部テントを華やかに。" },
   { id: "T-008", cat: "tent", name: "白横幕（3m×6mテント用）", price: 1300, extra: 260, stock: 8, icon: "flag", setup: false, isNew: true,
     spec: { "対応": "3.0m×6.0mテント" }, desc: "3m×6mテントの側面に付ける風よけ・目隠し用。" },
+
+  // ヒュッテ（quote: true ＝「〜から」の料金。期間・運搬は個別見積、在庫表示とカード決済なし）
+  // 寸法の出典：出店者向け提出書類のブースレイアウト図（スマート／ロイヤル）
+  { id: "H-001", cat: "hutte", quote: true, name: "スマートヒュッテ（小型）", price: 250000, extra: 0, icon: "hutteS", setup: false, isNew: true,
+    priceNote: "ご利用前の研修（レクチャー）が必要です。",
+    spec: { "サイズ": "間口2.9×奥行2.0m", "販売窓": "幅2.2×高さ1.1m", "移動": "車輪付き", "立ち上げ": "手動（事前の研修が必要）" },
+    desc: "車輪で動かせる小さめのヒュッテ。ご利用前に研修日を設けます。レクチャーを受けていただければ、職人を呼ばずに手動で立ち上げられます。" },
+  { id: "H-002", cat: "hutte", quote: true, img: "assets/img/products/royal-hutte.jpg", imgNote: "当社の使用風景より（看板・装飾は含みません）", name: "ロイヤルヒュッテ（大型）", price: 300000, extra: 0, icon: "hutte", setup: true, isNew: true,
+    priceNote: "職人による施工費が別途かかります。",
+    spec: { "サイズ": "間口3.73×奥行2.82m（外寸）", "カウンター開口": "幅2.64m・折れ戸", "施工": "職人による組み立て（施工費別途）" },
+    desc: "丈夫で広めの木製ヒュッテ。調理機器を置く飲食店や、会場の顔になる売り場に。組み立ては職人が行うため、施工費が別途必要です。" },
 
   // テーブル・チェア
   { id: "F-001", imgNote: "当社の使用風景より（背景を一部整えています）", cat: "table", img: "assets/img/products/beer-table.jpg", name: "ビアテーブル", price: 1100, extra: 220, stock: 40, icon: "table", popular: true, setup: false,
@@ -145,7 +157,9 @@ window.PRODUCTS = [
   { id: "L-001", cat: "logistics", name: "平台車", price: 1100, extra: 220, stock: 1, icon: "cart", setup: false,
     spec: { "耐荷重": "約150kg" }, desc: "搬入出に。" },
   { id: "L-002", cat: "logistics", name: "かご台車（ロールボックス）", price: 1650, extra: 330, stock: 3, icon: "cart", setup: false,
-    spec: { "サイズ": "W800×D600×H1700mm" }, desc: "大量の備品をまとめて運搬。" }
+    spec: { "サイズ": "W800×D600×H1700mm" }, desc: "大量の備品をまとめて運搬。" },
+  { id: "L-003", cat: "logistics", name: "水中ポンプ 900W", price: 2500, extra: 500, stock: 2, icon: "sink", setup: false, isNew: true,
+    spec: { "消費電力": "900W" }, desc: "雨天時のテント周りや水槽の排水に。" }
 ];
 
 /* 主催者向けパック（規模の目安つき） */
@@ -153,8 +167,6 @@ window.PACKS = [
   { id: "pack-matsuri", name: "夏祭り主催パック（来場2,000〜3,000人）",
     items: [["T-001",6],["T-003",6],["T-004",12],["T-005",48],["F-001",40],["F-003",200],["F-005",8],["P-001",6],["P-004",8],["P-007",20],["P-006",6],["V-004",40],["V-001",1],["V-005",10],["V-006",4],["A-001",1],["A-002",2],["S-004",4],["E-001",1],["E-002",1],["E-003",1],["E-004",2],["E-005",2],["K-004",3]],
     note: "本部・救護・休憩・物販テント12張、客席200席、入場ゲート、ステージ音響、縁日5種、提灯40灯、熱中症対策まで" },
-  { id: "L-003", cat: "logistics", name: "水中ポンプ 900W", price: 2500, extra: 500, stock: 2, icon: "sink", setup: false, isNew: true,
-    spec: { "消費電力": "900W" }, desc: "雨天時のテント周りや水槽の排水に。" },
   { id: "pack-marche", name: "マルシェ主催パック（出店20ブース）",
     items: [["T-001",1],["T-002",20],["T-005",84],["F-001",42],["F-003",60],["V-003",10],["V-002",4],["P-001",2],["P-004",4]],
     note: "出店者20ブース分（2m×2mテント・ビアテーブル2台・椅子3脚）を主催者がまとめて手配。本部テント・案内看板・のぼり付き" },
