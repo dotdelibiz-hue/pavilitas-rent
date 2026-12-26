@@ -1,6 +1,8 @@
 /* 自作ラインアイコン（viewBox 0 0 64 64 / stroke描画）。商品写真が揃うまでの代替ビジュアル */
 window.ICONS = {
   tent: '<path d="M6 30 32 12l26 18"/><path d="M6 30h52"/><path d="M12 30v22M52 30v22M32 12v40"/><path d="M6 30c4 4 9 4 13 0 4 4 9 4 13 0 4 4 9 4 13 0 4 4 9 4 13 0"/>',
+  hutte: '<path d="M4 26 32 9l28 17"/><path d="M10 23v31h44V23"/><path d="M17 28h30v12H17z"/><path d="M14 40h36v4H14z"/><path d="M22 44v10M32 44v10M42 44v10"/>',
+  hutteS: '<path d="M8 27 32 13l24 14"/><path d="M13 25v25h38V25"/><path d="M20 29h24v9H20z"/><path d="M17 38h30v4H17z"/><circle cx="20" cy="54" r="3.5"/><circle cx="44" cy="54" r="3.5"/>',
   weight: '<path d="M20 22h24l6 30H14z"/><circle cx="32" cy="15" r="5"/><path d="M26 38h12"/>',
   table: '<path d="M6 24h52v5H6z"/><path d="M12 29v23M52 29v23M12 40h40"/>',
   stool: '<ellipse cx="32" cy="18" rx="16" ry="5"/><path d="M18 20l-4 32M46 20l4 32M24 23l-2 29M40 23l2 29M16 40h32"/>',
