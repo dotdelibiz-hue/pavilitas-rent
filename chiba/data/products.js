@@ -42,7 +42,7 @@ window.PRODUCTS = [
     priceNote: "ご利用前の研修（レクチャー）が必要です。",
     spec: { "サイズ": "間口2.9×奥行2.0m", "販売窓": "幅2.2×高さ1.1m", "移動": "車輪付き", "立ち上げ": "手動（事前の研修が必要）" },
     desc: "車輪で動かせる小さめのヒュッテ。ご利用前に研修日を設けます。レクチャーを受けていただければ、職人を呼ばずに手動で立ち上げられます。" },
-  { id: "H-002", gallery: [{ src: "assets/img/columns/hutte-yatai.jpg", cap: "赤い提灯で飾ったヒュッテの屋台（当社の台湾屋台祭）" }], cat: "hutte", quote: true, img: "assets/img/products/royal-hutte.jpg", imgNote: "当社の使用風景より（看板・装飾は含みません）", name: "ロイヤルヒュッテ（大型）", price: 300000, extra: 0, icon: "hutte", setup: true, isNew: true,
+  { id: "H-002", gallery: [{ src: "assets/img/columns/hutte-yatai.jpg", cap: "赤い提灯で飾ったヒュッテの屋台（当社の台湾屋台祭）" }, { src: "assets/img/products/royal-hutte-bare.jpg", cap: "装飾前の状態（当社工場での組み立て中、屋根の取り付け前）" }], cat: "hutte", quote: true, img: "assets/img/products/royal-hutte.jpg", imgNote: "当社の使用風景より（看板・装飾は含みません）", name: "ロイヤルヒュッテ（大型）", price: 300000, extra: 0, icon: "hutte", setup: true, isNew: true,
     priceNote: "職人による施工費が別途かかります。",
     spec: { "サイズ": "間口3.73×奥行2.82m（外寸）", "カウンター開口": "幅2.64m・折れ戸", "施工": "職人による組み立て（施工費別途）" },
     desc: "丈夫で広めの木製ヒュッテ。調理機器を置く飲食店や、会場の顔になる売り場に。組み立ては職人が行うため、施工費が別途必要です。" },
