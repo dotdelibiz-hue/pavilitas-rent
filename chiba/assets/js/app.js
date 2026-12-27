@@ -11,6 +11,8 @@
   var catName = function (id) { var c = C.find(function (x) { return x.id === id; }); return c ? c.name : ''; };
   var qs = new URLSearchParams(location.search);
   var TAX = 0.10, BASE_DAYS = 3;
+  /* 千葉以外の都県ページは /chiba/ の画像を共用する。配送エリア表がない都県は「配送料は別途お見積」 */
+  var A = S.assetBase || '', ZONES = S.deliveryZones || [];
 
   /* ---------- 見積カート（localStorage） ---------- */
   var KEY = 'rentall-quote-' + S.slug;
@@ -54,12 +56,12 @@
   function header() {
     var h = $('#site-header'); if (!h) return;
     h.innerHTML =
-      '<div class="topbar"><div class="wrap"><span>' + esc(S.pref) + '全域対応のイベント備品レンタル</span>' +
+      '<div class="topbar"><div class="wrap"><span>' + esc(S.pref) + (ZONES.length ? '全域対応の' : 'の') + 'イベント備品レンタル</span>' +
       '<span class="hide-sp">' + (S.tel ? 'お電話 <a data-href-tel href="#">' + esc(S.tel) + '</a>　' + esc(S.telNote) : 'お問い合わせ <a data-href-mail href="#">' + esc(S.email) + '</a>') + '</span></div></div>' +
       '<header class="hd"><div class="wrap in">' +
       '<a class="brand" href="index.html"><img class="slogo" src="' + esc(S.logo) + '" alt="' + esc(S.siteName) + '"><small class="by">by Pavilitas</small></a>' +
       '<form class="hsearch" action="products.html" role="search"><input name="q" placeholder="商品名で探す（例：テント、発電機）" aria-label="商品検索"><button aria-label="検索">' + icon('search') + '</button></form>' +
-      '<nav class="gnav" id="gnav"><a href="products.html">商品一覧</a><a href="index.html#packs">主催者向けパック</a><a href="guide.html">ご利用ガイド</a><a href="areas.html">地域から探す</a><a href="/column/">コラム</a><a href="company.html">会社案内</a></nav>' +
+      '<nav class="gnav" id="gnav"><a href="products.html">商品一覧</a><a href="index.html#packs">主催者向けパック</a><a href="guide.html">ご利用ガイド</a><a href="/">地域から探す</a><a href="/column/">コラム</a><a href="company.html">会社案内</a></nav>' +
       '<a class="qbtn" href="quote.html">' + icon('doc') + '<span class="lbl">見積リスト</span><span class="cnt qcount">0</span></a>' +
       '<button class="menu-btn" aria-label="メニュー" onclick="document.getElementById(\'gnav\').classList.toggle(\'open\')">☰</button>' +
       '</div></header>';
@@ -71,14 +73,14 @@
       '<footer class="ft"><div class="wrap"><div class="cols">' +
       '<div><a class="fplate" href="index.html"><img src="' + esc(S.logo) + '" alt="' + esc(S.siteName) + '"></a>' +
       '<p style="margin-top:14px">' + [esc(S.office.name), esc(S.office.address), S.tel ? 'TEL ' + esc(S.tel) : '', esc(S.email)].filter(Boolean).join('<br>') + '</p></div>' +
-      '<div><h4>商品カテゴリ</h4><ul>' + cats + '</ul></div>' +
-      '<div><h4>ご利用案内</h4><ul><li><a href="areas.html">地域から探す</a></li><li><a href="/column/">主催者向けコラム</a></li><li><a href="guide.html#flow">ご利用の流れ</a></li><li><a href="guide.html#price">料金・期間</a></li><li><a href="guide.html#delivery">配送・設営</a></li><li><a href="guide.html#cancel">キャンセル</a></li><li><a href="guide.html#faq">よくある質問</a></li><li><a href="guide.html#terms">レンタル約款</a></li></ul></div>' +
+      '<div class="ft-cat"><h4>商品カテゴリ</h4><ul>' + cats + '</ul></div>' +
+      '<div><h4>ご利用案内</h4><ul><li><a href="/">地域から探す</a></li><li><a href="/column/">主催者向けコラム</a></li><li><a href="guide.html#flow">ご利用の流れ</a></li><li><a href="guide.html#price">料金・期間</a></li><li><a href="guide.html#delivery">配送・設営</a></li><li><a href="guide.html#cancel">キャンセル</a></li><li><a href="guide.html#faq">よくある質問</a></li><li><a href="guide.html#terms">レンタル約款</a></li></ul></div>' +
       '<div><h4>会社情報</h4><ul><li><a href="company.html">会社案内</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="company.html#privacy">個人情報の取り扱い</a></li><li><a href="tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="' + esc(S.company.url) + '" target="_blank" rel="noopener">Pavilitas 公式サイト</a></li></ul></div>' +
-      '</div><div class="copy"><span>© ' + new Date().getFullYear() + ' ' + esc(S.siteName) + ' / 運営：' + esc(S.company.name) + '</span><img src="assets/img/logo-h-white.png" alt="Pavilitas"></div></div></footer>' +
+      '</div><div class="copy"><span>© ' + new Date().getFullYear() + ' ' + esc(S.siteName) + ' / 運営：' + esc(S.company.name) + '</span><img src="' + A + 'assets/img/logo-h-white.png" alt="Pavilitas"></div></div></footer>' +
       '<div class="mbar">' + (S.tel ? '<a class="t" data-href-tel href="#">電話で相談</a>' : '<a class="t" href="contact.html">お問い合わせ</a>') + '<a class="q" href="quote.html">見積リスト（<span class="qcount">0</span>）</a></div>';
   }
 
-  function pic(p) { return p.img ? '<img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy">' : icon(p.icon); }
+  function pic(p) { return p.img ? '<img src="' + A + p.img + '" alt="' + esc(p.name) + '" loading="lazy">' : icon(p.icon); }
   function card(p) {
     var low = p.stock <= 2;
     return '<article class="pc"><a class="ph' + (p.img ? ' has-img' : '') + '" href="product.html?id=' + p.id + '">' + pic(p) + (p.popular ? '<span class="badge">人気</span>' : '') + '</a>' +
@@ -96,11 +98,11 @@
         var n = P.filter(function (p) { return p.cat === c.id; }).length;
         return '<a class="cat" href="products.html?cat=' + c.id + '"><span class="ic">' + icon(c.icon) + '</span><span class="en">' + c.en + '</span><b>' + esc(c.name) + '</b><small>' + esc(c.desc) + '（' + n + '点）</small></a>';
       }).join('');
-      $('#popular').innerHTML = P.filter(function (p) { return p.popular; }).slice(0, 8).map(card).join('');
+      if ($('#popular')) $('#popular').innerHTML = P.filter(function (p) { return p.popular; }).slice(0, 8).map(card).join('');
+      var li = function (it) { return '<li><span>' + esc(byId(it[0]).name) + '</span><span>×' + it[1] + '</span></li>'; };
       $('#packs-list').innerHTML = window.PACKS.map(function (pk) {
-        return '<div class="pack"><h3>' + esc(pk.name) + '</h3><p class="note">' + esc(pk.note) + '</p><ul>' +
-          pk.items.map(function (it) { return '<li><span>' + esc(byId(it[0]).name) + '</span><span>×' + it[1] + '</span></li>'; }).join('') +
-          '</ul><div class="tot">' + yen(packTotal(pk)) + ' <small>税別／3日まで・配送料別・人件費別</small></div>' +
+        return '<div class="pack"><h3>' + esc(pk.name) + '</h3><p class="note">' + esc(pk.note) + '</p><ul>' + pk.items.slice(0, 5).map(li).join('') + '</ul>' +
+          (pk.items.length > 5 ? '<details class="pk-more"><summary>ほか' + (pk.items.length - 5) + '品目を見る</summary><ul>' + pk.items.slice(5).map(li).join('') + '</ul></details>' : '') + '<div class="tot">' + yen(packTotal(pk)) + ' <small>税別／3日まで・配送料別・人件費別</small></div>' +
           '<button class="btn btn-navy" data-pack="' + pk.id + '">このパックで見積</button></div>';
       }).join('');
       document.addEventListener('click', function (e) {
@@ -109,8 +111,8 @@
         pk.items.forEach(function (it) { cart.add(it[0], it[1]); });
         toast('「' + esc(pk.name) + '」を見積リストに追加しました');
       });
-      $('#zones').innerHTML = zonesHtml();
-      $('#venues').innerHTML = '主な対応実績・対応予定会場：' + S.venues.map(function (v) { return '<span>' + esc(v) + '</span>'; }).join('');
+      if ($('#zones')) $('#zones').innerHTML = zonesHtml();
+      if ($('#venues')) $('#venues').innerHTML = '主な対応実績・対応予定会場：' + S.venues.map(function (v) { return '<span>' + esc(v) + '</span>'; }).join('');
     },
     products: function () {
       var cat = qs.get('cat') || '', q = (qs.get('q') || '').trim();
@@ -138,6 +140,7 @@
     product: function () {
       var p = byId(qs.get('id')) || P[0];
       document.title = p.name + '｜' + S.siteName;
+      var cl = document.createElement('link'); cl.rel = 'canonical'; cl.href = 'https://rent.pavilitas.co.jp/chiba/product.html?id=' + p.id; document.head.appendChild(cl);
       $('#crumb-cat').innerHTML = '<a href="products.html?cat=' + p.cat + '">' + esc(catName(p.cat)) + '</a>';
       $('#crumb-cur').textContent = p.name;
       var specRows = Object.keys(p.spec).map(function (k) { return '<tr><th>' + esc(k) + '</th><td>' + esc(p.spec[k]) + '</td></tr>'; }).join('');
@@ -151,16 +154,17 @@
         '<div class="qty"><button type="button" onclick="var i=document.getElementById(\'q\');i.value=Math.max(1,(+i.value||1)-1)">−</button><input id="q" type="number" min="1"' + (p.quote ? '' : ' max="' + p.stock + '"') + ' value="1" aria-label="数量"><button type="button" onclick="var i=document.getElementById(\'q\');i.value=(+i.value||0)+1">＋</button></div>' +
         '<button class="btn btn-navy" style="width:100%" data-add="' + p.id + '" data-qty-from="#q">見積リストに追加する</button>' +
         '<p style="font-size:12px;color:var(--gray);margin-top:8px">' + (p.quote ? '空き状況を確認し、担当者から正式なお見積をお送りします。' : '在庫を超える数量や同日の複数会場もご相談ください。提携先から手配します。') + '</p></div>' +
-        '<table class="spec"><tbody>' + specRows + '<tr><th>料金体系</th><td>' + (p.quote ? '期間・会場に応じて個別にお見積' : '基本料金（3日間）＋延長日数×延長料金') + '</td></tr><tr><th>配送</th><td>' + esc(S.pref) + '全域（' + (p.quote ? '運搬費は別途お見積' : 'エリア別料金）／店頭引取は' + Math.round(S.pickupDiscount * 100) + '%割引') + (p.quote ? '）' : '') + '</td></tr></tbody></table></div>';
+        '<table class="spec"><tbody>' + specRows + '<tr><th>料金体系</th><td>' + (p.quote ? '期間・会場に応じて個別にお見積' : '基本料金（3日間）＋延長日数×延長料金') + '</td></tr><tr><th>配送</th><td>' + (!ZONES.length ? esc(S.pref) + 'へ広域便でお届け（配送料は別途お見積' : esc(S.pref) + '全域（' + (p.quote ? '運搬費は別途お見積' : 'エリア別料金）／店頭引取は' + Math.round(S.pickupDiscount * 100) + '%割引')) + (p.quote || !ZONES.length ? '）' : '') + '</td></tr></tbody></table></div>';
       var rel = P.filter(function (x) { return x.cat === p.cat && x.id !== p.id; }).slice(0, 4);
       $('#related').innerHTML = rel.map(card).join('');
     },
     quote: function () {
       var zoneSel = $('#zone');
-      zoneSel.innerHTML = '<option value="">選択してください</option>' + S.deliveryZones.map(function (z) { return '<option value="' + z.id + '">' + esc(z.label) + '（' + yen(z.fee) + '）</option>'; }).join('') + '<option value="pickup">店頭引取（' + Math.round(S.pickupDiscount * 100) + '%割引）</option>';
-      var cityList = $('#cities'); cityList.innerHTML = S.deliveryZones.map(function (z) { return z.cities.map(function (c) { return '<option value="' + esc(c) + '">'; }).join(''); }).join('');
+      if (!ZONES.length) zoneSel.innerHTML = '<option value="quote">広域便（配送料は別途お見積）</option>';
+      else zoneSel.innerHTML = '<option value="">選択してください</option>' + S.deliveryZones.map(function (z) { return '<option value="' + z.id + '">' + esc(z.label) + '（' + yen(z.fee) + '）</option>'; }).join('') + '<option value="pickup">店頭引取（' + Math.round(S.pickupDiscount * 100) + '%割引）</option>';
+      var cityList = $('#cities'); cityList.innerHTML = ZONES.map(function (z) { return z.cities.map(function (c) { return '<option value="' + esc(c) + '">'; }).join(''); }).join('');
       $('#city').addEventListener('change', function () {
-        var v = this.value; var z = S.deliveryZones.find(function (z) { return z.cities.some(function (c) { return v.indexOf(c) === 0 || c.indexOf(v) === 0 && v.length > 1; }); });
+        var v = this.value; var z = ZONES.find(function (z) { return z.cities.some(function (c) { return v.indexOf(c) === 0 || c.indexOf(v) === 0 && v.length > 1; }); });
         if (z) { zoneSel.value = z.id; draw(); }
       });
       var today = new Date(); today.setDate(today.getDate() + 3);
@@ -186,10 +190,10 @@
           }).join('');
         }
         var sub = ids.reduce(function (a, id) { var p = byId(id); return a + (p ? itemTotal(p, o[id], d) : 0); }, 0);
-        var zv = zoneSel.value, z = S.deliveryZones.find(function (x) { return x.id === zv; });
+        var zv = zoneSel.value, z = ZONES.find(function (x) { return x.id === zv; });
         var ship = 0, disc = 0, shipLabel = '未選択';
         var hasQuote = ids.some(function (id) { var p = byId(id); return p && p.quote; }), from = hasQuote ? '〜' : '';
-        if (hasQuote) { shipLabel = '別途お見積'; }
+        if (hasQuote || zv === 'quote') { shipLabel = '別途お見積'; }
         else if (zv === 'pickup') { disc = sub * S.pickupDiscount; shipLabel = '店頭引取'; }
         else if (z) { ship = sub >= S.freeShippingThreshold ? 0 : z.fee * 2; shipLabel = ship ? yen(ship) + '（往復）' : '無料'; }
         var setup = $('#setupReq').checked;
@@ -200,7 +204,7 @@
           (setup ? '<div><span>設営・撤去スタッフ</span><span>別途お見積</span></div>' : '') +
           '<div><span>消費税（10%）</span><span>' + yen(tax) + from + '</span></div>' +
           '<div class="total"><span>概算合計</span><span>' + yen(total) + from + '</span></div>' +
-          '<span class="note">※概算です。設営・撤去・運営スタッフの人件費は含みません。正式なお見積は担当者よりご連絡します。' + (hasQuote ? 'ヒュッテの期間料金・運搬費・施工費は別途お見積します。' : '税別' + yen(S.freeShippingThreshold) + '以上で配送料無料。') + '</span>';
+          '<span class="note">※概算です。設営・撤去・運営スタッフの人件費は含みません。正式なお見積は担当者よりご連絡します。' + (hasQuote ? 'ヒュッテの期間料金・運搬費・施工費は別途お見積します。' : ZONES.length ? '税別' + yen(S.freeShippingThreshold) + '以上で配送料無料。' : '配送料は会場をうかがってお見積します。') + '</span>';
         $('#submit').disabled = !ids.length;
         var pb = $('#pay'); if (pb) { pb.style.display = S.checkoutEndpoint ? '' : 'none'; $('#payNote').style.display = S.checkoutEndpoint ? '' : 'none'; pb.disabled = !ids.length || setup || hasQuote; pb.textContent = setup || hasQuote ? 'カード払いは見積後にご案内します' : 'カードで支払って予約する（' + yen(total) + '）'; }
         window.__quote = { ids: ids, o: o, d: d, sub: sub, ship: ship, disc: disc, tax: tax, total: total, shipLabel: shipLabel, setup: setup, from: from };
@@ -231,8 +235,8 @@
   };
 
   function zonesHtml() {
-    return S.deliveryZones.map(function (z) {
-      return '<div class="zone"><h3>' + esc(z.label) + '<span>' + yen(z.fee) + '<small style="font-size:11px;color:var(--gray)">／片道</small></span></h3><p>' + z.cities.map(esc).join('・') + '</p></div>';
+    return ZONES.map(function (z) {
+      return '<div class="zone"><h3>' + esc(z.label) + '<span>' + yen(z.fee) + '<small style="font-size:11px;color:var(--gray)">／片道</small></span></h3><details><summary>対象の市町村を見る</summary><p>' + z.cities.map(esc).join('・') + '</p></details></div>';
     }).join('');
   }
 
