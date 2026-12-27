@@ -64,6 +64,10 @@ window.PRODUCTS = [
     spec: { "天板": "MDF" }, desc: "飲食エリアの立ち寄り席やワークショップに。" },
   { id: "F-008", cat: "table", name: "キャンプチェア（2脚セット）", price: 900, extra: 180, stock: 3, icon: "chair", setup: false, isNew: true,
     spec: { "内容": "折りたたみ椅子2脚" }, desc: "休憩所・出演者控室のくつろぎ席に。" },
+  { id: "F-009", cat: "table", img: "assets/img/products/beer-table.jpg", imgNote: "当社の使用風景より（写真はセットです）", name: "ビアテーブル（テーブル単品）", price: 1800, extra: 180, stock: 40, icon: "table", setup: false, isNew: true,
+    spec: { "サイズ": "W1800mm（目安）", "仕様": "折りたたみ式" }, desc: "ビアテーブルセットのテーブルのみ。ベンチを使わない立ち飲み席や受付台に。" },
+  { id: "F-010", cat: "table", img: "assets/img/products/beer-table.jpg", imgNote: "当社の使用風景より（写真はセットです）", name: "ビアベンチ（ベンチ単品）", price: 1000, extra: 100, stock: 80, icon: "bench", setup: false, isNew: true,
+    spec: { "サイズ": "W1800mm（目安）", "仕様": "折りたたみ式" }, desc: "ビアテーブルセットのベンチのみ。席を増やしたいときや休憩所に。" },
 
   // 発電機・電源・照明
   { id: "P-001", img: "assets/img/products/generator.jpg", imgNote: "イメージ（AIで作成）", cat: "power", name: "インバーター発電機 2000W", price: 13200, extra: 2640, stock: 14, icon: "power", popular: true, setup: false,
