@@ -48,7 +48,7 @@ window.PRODUCTS = [
     desc: "丈夫で広めの木製ヒュッテ。調理機器を置く飲食店や、会場の顔になる売り場に。組み立ては職人が行うため、施工費が別途必要です。" },
 
   // テーブル・チェア
-  { id: "F-001", imgNote: "当社の使用風景より（背景を一部整えています）", cat: "table", img: "assets/img/products/beer-table.jpg", name: "ビアテーブル", price: 1100, extra: 220, stock: 40, icon: "table", popular: true, setup: false,
+  { id: "F-001", imgNote: "当社の使用風景より（背景を一部整えています）", cat: "table", img: "assets/img/products/beer-table.jpg", name: "ビアテーブルセット（テーブル1台＋ベンチ2脚）", price: 3500, extra: 350, stock: 40, icon: "table", popular: true, setup: false,
     spec: { "サイズ": "W1800mm（目安）", "仕様": "折りたたみ式" }, desc: "フェスの客席・受付・物販に使える定番の折りたたみテーブル。" },
   { id: "F-002", cat: "table", name: "高強度テーブル 1800×600", price: 1650, extra: 330, stock: 20, icon: "table", setup: false,
     spec: { "サイズ": "W1800×D600×H700mm", "耐荷重": "約100kg" }, desc: "調理機器や重い商材を載せる用途に。" },
