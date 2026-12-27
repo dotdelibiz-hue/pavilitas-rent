@@ -102,6 +102,8 @@ window.PRODUCTS = [
   // 会場設営
   { id: "V-001", gallery: [{ src: "assets/img/products/truss-gate-event.jpg", cap: "台湾屋台祭の入口に設置したトラスゲート（当社の使用風景）" }], img: "assets/img/products/truss-flange.jpg", imgNote: "当社の使用風景より（台湾屋台祭での装飾例）", cat: "venue", name: "フランジ式トラスゲート W5m×H3.5m", price: 33000, extra: 6600, stock: 2, icon: "gate", popular: true, setup: true, truss: true,
     spec: { "サイズ": "W5.0×H3.5m（目安）", "材質": "アルミトラス", "接続": "フランジ式（ボルト締め）" }, desc: "入場ゲート・フォトスポットに。バナー取り付け可。設営スタッフ付きプランあり。" },
+  { id: "V-009", cat: "venue", name: "クランプ式トラス 300角 L1.8m（1本）", price: 2200, extra: 220, stock: 20, icon: "gate", setup: true, isNew: true,
+    spec: { "サイズ": "300角×長さ1.8m", "材質": "アルミ（シルバー）", "接続": "クランプ式（金具4個付き）", "在庫": "20本" }, desc: "工具いらずのクランプ金具で連結するアルミトラス。ゲート・バナー掛け・照明吊りに。フランジ式とは連結できません。組み方はご相談ください。" },
   { id: "V-002", cat: "venue", name: "A型看板（A1サイズ）", price: 1650, extra: 330, stock: 10, icon: "sign", setup: false,
     spec: { "掲示面": "A1両面" }, desc: "案内・メニュー掲示に。" },
   { id: "V-003", cat: "venue", name: "のぼり旗ポール＋注水台", price: 770, extra: 154, stock: 30, icon: "flag", setup: false,
