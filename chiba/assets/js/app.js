@@ -155,6 +155,20 @@
         '<button class="btn btn-navy" style="width:100%" data-add="' + p.id + '" data-qty-from="#q">見積リストに追加する</button>' +
         '<p style="font-size:12px;color:var(--gray);margin-top:8px">' + (p.quote ? '空き状況を確認し、担当者から正式なお見積をお送りします。' : '在庫を超える数量や同日の複数会場もご相談ください。提携先から手配します。') + '</p></div>' +
         '<table class="spec"><tbody>' + specRows + '<tr><th>料金体系</th><td>' + (p.quote ? '期間・会場に応じて個別にお見積' : '基本料金（3日間）＋延長日数×延長料金') + '</td></tr><tr><th>配送</th><td>' + (!ZONES.length ? esc(S.pref) + 'へ広域便でお届け（配送料は別途お見積' : esc(S.pref) + '全域（' + (p.quote ? '運搬費は別途お見積' : 'エリア別料金）／店頭引取は' + Math.round(S.pickupDiscount * 100) + '%割引')) + (p.quote || !ZONES.length ? '）' : '') + '</td></tr></tbody></table></div>';
+      if (p.gallery && p.gallery.length) (function () {
+        var shots = (p.img ? [{ src: p.img, cap: p.imgNote || '' }] : []).concat(p.gallery);
+        var ph = $('#pd .ph'), note = $('#pd .ph-note');
+        var th = document.createElement('div'); th.className = 'thumbs';
+        th.innerHTML = shots.map(function (g, i) { return '<button type="button" data-i="' + i + '"' + (i ? '' : ' class="on"') + '><img src="' + g.src + '" alt="' + esc(g.cap) + '" loading="lazy"></button>'; }).join('');
+        note.parentNode.insertBefore(th, note);
+        th.addEventListener('click', function (e) {
+          var b = e.target.closest('button'); if (!b) return;
+          var g = shots[+b.getAttribute('data-i')];
+          ph.classList.add('has-img'); ph.innerHTML = '<img src="' + g.src + '" alt="' + esc(g.cap) + '">';
+          note.textContent = '※' + g.cap;
+          $$('#pd .thumbs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        });
+      })();
       var rel = P.filter(function (x) { return x.cat === p.cat && x.id !== p.id; }).slice(0, 4);
       $('#related').innerHTML = rel.map(card).join('');
     },
