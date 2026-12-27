@@ -100,8 +100,8 @@ window.PRODUCTS = [
     spec: { "給水": "タンク式／水道直結", "電源": "AC100V" }, desc: "夏祭り・スポーツ大会の熱中症対策に。" },
 
   // 会場設営
-  { id: "V-001", img: "assets/img/products/truss-gate.jpg", imgNote: "イメージ（当社の使用風景をもとにAIで作成）", cat: "venue", name: "トラスゲート W5m×H3.5m", price: 33000, extra: 6600, stock: 2, icon: "gate", popular: true, setup: true,
-    spec: { "サイズ": "W5.0×H3.5m（目安）", "材質": "アルミトラス" }, desc: "入場ゲート・フォトスポットに。バナー取り付け可。設営スタッフ付きプランあり。" },
+  { id: "V-001", img: "assets/img/products/truss-flange.jpg", imgNote: "当社の使用風景より（台湾屋台祭での装飾例）", cat: "venue", name: "フランジ式トラスゲート W5m×H3.5m", price: 33000, extra: 6600, stock: 2, icon: "gate", popular: true, setup: true, truss: true,
+    spec: { "サイズ": "W5.0×H3.5m（目安）", "材質": "アルミトラス", "接続": "フランジ式（ボルト締め）" }, desc: "入場ゲート・フォトスポットに。バナー取り付け可。設営スタッフ付きプランあり。" },
   { id: "V-002", cat: "venue", name: "A型看板（A1サイズ）", price: 1650, extra: 330, stock: 10, icon: "sign", setup: false,
     spec: { "掲示面": "A1両面" }, desc: "案内・メニュー掲示に。" },
   { id: "V-003", cat: "venue", name: "のぼり旗ポール＋注水台", price: 770, extra: 154, stock: 30, icon: "flag", setup: false,

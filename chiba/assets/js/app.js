@@ -282,5 +282,38 @@
   header(); footer(); bindText(); updateBadge();
   var pg = document.body.getAttribute('data-page'); if (pages[pg]) pages[pg]();
   $$('.pgrid[data-ids]').forEach(function (g) { g.innerHTML = g.getAttribute('data-ids').split(',').map(byId).filter(Boolean).map(card).join(''); });
+  /* コラム本文の商品名を、最初に出てくる1か所だけ商品ページへのリンクにする */
+  if (pg === 'column') (function () {
+    var art = document.querySelector('article.doc'); if (!art) return;
+    var KW = [['3.0m×6.0m', 'T-001'], ['3.0m×3.0m', 'T-003'], ['2.0m×2.0m', 'T-002'], ['ウエイト', 'T-005'], ['横幕', 'T-004'],
+      ['ビアテーブル', 'F-001'], ['高強度テーブル', 'F-002'], ['丸椅子', 'F-003'], ['パイプ椅子', 'F-004'], ['長椅子', 'F-005'], ['テーブルクロス', 'F-006'],
+      ['インバーター発電機', 'P-002'], ['発電機', 'P-002'], ['コードリール', 'P-004'], ['延長コード', 'P-005'], ['LED投光器', 'P-006'], ['ストリングライト', 'P-009'],
+      ['こたつ', 'S-001'], ['置き畳', 'S-002'], ['ジェットヒーター', 'S-003'], ['ミストファン', 'S-004'],
+      ['トラスゲート', 'V-001'], ['A型看板', 'V-002'], ['のぼり旗', 'V-003'], ['提灯', 'V-004'], ['バリケード', 'V-005'], ['カラーコーン', 'V-006'], ['レッドカーペット', 'V-007'],
+      ['PAセット', 'A-001'], ['ワイヤレスマイク', 'A-002'], ['プロジェクター', 'A-003'],
+      ['射的', 'E-001'], ['輪投げ', 'E-002'], ['スーパーボールすくい', 'E-003'], ['綿菓子機', 'E-004'], ['かき氷機', 'E-005'], ['ガラポン', 'E-006'],
+      ['鉄板焼台', 'K-002'], ['ガスコンロ', 'K-003'], ['手洗いシンク', 'K-004'], ['台車', 'L-001']]
+      .filter(function (x) { return byId(x[1]); });
+    var used = {}, skip = /^(A|H1|H2|H3|FIGCAPTION|BUTTON|SCRIPT|STYLE|NAV|SUMMARY)$/;
+    var walk = function (node) {
+      if (node.nodeType === 1) {
+        if (skip.test(node.tagName) || /\b(pgrid|toc|ccards|point|col-meta)\b/.test(node.className || '')) return;
+        Array.prototype.slice.call(node.childNodes).forEach(walk); return;
+      }
+      if (node.nodeType !== 3) return;
+      var txt = node.nodeValue, hit = null;
+      KW.forEach(function (x) {
+        if (used[x[1]]) return;
+        var i = txt.indexOf(x[0]);
+        if (i >= 0 && (!hit || i < hit.i || (i === hit.i && x[0].length > hit.k.length))) hit = { i: i, k: x[0], id: x[1] };
+      });
+      if (!hit) return;
+      used[hit.id] = 1;
+      var a = document.createElement('a'); a.href = 'product.html?id=' + hit.id; a.className = 'plink'; a.textContent = hit.k;
+      var rest = node.splitText(hit.i); rest.nodeValue = rest.nodeValue.slice(hit.k.length);
+      node.parentNode.insertBefore(a, rest); walk(rest);
+    };
+    walk(art);
+  })();
   bindText();
 })();
