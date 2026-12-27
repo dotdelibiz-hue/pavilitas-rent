@@ -403,7 +403,7 @@ def build_func(slug):
         s = s.replace("例：千葉市美浜区", "例：" + cities_of(slug)[0]["city"])
         s = re.sub(r'<meta name="robots"[^>]*>\n', "", s)
         s = s.replace("</title>", '</title>\n<meta name="robots" content="noindex,follow">', 1)
-        s = s.replace(f'content="{SITE}/chiba/{f}.html"', f'content="{SITE}/{slug}/{f}.html"')
+        s = s.replace(f'"{SITE}/chiba/{f}.html"', f'"{SITE}/{slug}/{f}.html"')
         s = re.sub(r"<style>:root\{--navy.*?</style>", lambda _: theme(p["color"], p["motif"]), s)
         if f == "guide":
             s, n = re.subn(r'<p>配送料はエリア別.*?</p>\s*<div class="area" id="zones"[^>]*></div>', f'<p>{p["pref"]}へは広域便でお届けし、終了後に回収します。配送料は会場の場所と搬入の時間をうかがってお見積します。</p>', s, flags=re.S)
