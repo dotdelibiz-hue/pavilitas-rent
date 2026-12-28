@@ -38,7 +38,7 @@ window.PRODUCTS = [
 
   // ヒュッテ（quote: true ＝「〜から」の料金。期間・運搬は個別見積、在庫表示とカード決済なし）
   // 寸法の出典：出店者向け提出書類のブースレイアウト図（スマート／ロイヤル）
-  { id: "H-001", cat: "hutte", quote: true, name: "スマートヒュッテ（小型）", price: 250000, extra: 0, icon: "hutteS", setup: false, isNew: true,
+  { id: "H-001", img: "assets/img/products/smart-hutte.jpg", imgNote: "当社の使用風景より（オクトーバーフェスト高輪、看板・装飾は含みません）", gallery: [{ src: "assets/img/products/smart-hutte-takanawa.jpg", cap: "スマートヒュッテを並べた屋台の列（当社のオクトーバーフェスト高輪 2026年8月）" }], cat: "hutte", quote: true, name: "スマートヒュッテ（小型）", price: 250000, extra: 0, icon: "hutteS", setup: false, isNew: true,
     priceNote: "ご利用前の研修（レクチャー）が必要です。",
     spec: { "サイズ": "間口2.9×奥行2.0m", "販売窓": "幅2.2×高さ1.1m", "移動": "車輪付き", "立ち上げ": "手動（事前の研修が必要）" },
     desc: "車輪で動かせる小さめのヒュッテ。ご利用前に研修日を設けます。レクチャーを受けていただければ、職人を呼ばずに手動で立ち上げられます。" },
