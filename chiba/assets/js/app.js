@@ -149,7 +149,7 @@
         '<div><span class="code">商品コード ' + p.id + '</span><h1>' + esc(p.name) + '</h1>' +
         '<div class="tagset"><span class="tag">' + esc(catName(p.cat)) + '</span>' + (p.popular ? '<span class="tag gold">人気</span>' : '') + (p.setup ? '<span class="tag gold">' + (p.quote ? '職人が施工' : '設営スタッフ対応可') + '</span>' : '') + '</div>' +
         '<p class="desc">' + esc(p.desc) + '</p>' +
-        '<div class="pricebox"><div class="main">' + yenOf(p) + ' <small>税別（税込 ' + yen(p.price * (1 + TAX)) + (p.quote ? '〜）／1棟・運搬費別' : '）／1点・3日間まで・人件費別') + '</small></div>' +
+        '<div class="pricebox"><div class="main">' + yenOf(p) + ' <small>税別（税込 ' + yen(p.price * (1 + TAX)) + (p.quote ? '〜）／1棟・運搬費別' + (p.setup ? '・施工費別' : '') : '）／1点・3日間まで・人件費別') + '</small></div>' +
         '<div class="sub">' + (p.quote ? esc(p.priceNote) + '料金は期間と会場をうかがってお見積もりします。' : '4日目以降は1日ごとに +' + yen(p.extra) + '（税別）｜在庫 ' + p.stock + '点') + '</div>' +
         '<div class="qty"><button type="button" onclick="var i=document.getElementById(\'q\');i.value=Math.max(1,(+i.value||1)-1)">−</button><input id="q" type="number" min="1"' + (p.quote ? '' : ' max="' + p.stock + '"') + ' value="1" aria-label="数量"><button type="button" onclick="var i=document.getElementById(\'q\');i.value=(+i.value||0)+1">＋</button></div>' +
         '<button class="btn btn-navy" style="width:100%" data-add="' + p.id + '" data-qty-from="#q">見積リストに追加する</button>' +
